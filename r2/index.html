@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>/* 최신 확인: 올린 뒤 브라우저가 옛 화면을 보여 주면 스스로 최신으로 다시 엽니다 */(function(){var B="20261201153450",p=location.protocol;if(p!=="http:"&&p!=="https:")return;var R=(/\/(v2|r2)\//.test(location.pathname)?"../":"")+"build.txt";function chk(){if(!window.fetch)return;fetch(R+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!/^\d{14}$/.test(t)||t<=B)return;var q=new URLSearchParams(location.search);if(q.get("b")===t)return;q.set("b",t);location.replace(location.pathname+"?"+q.toString()+location.hash);}).catch(function(){});}chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();</script>
+<script>/* 최신 확인: 올린 뒤 브라우저가 옛 화면을 보여 주면 스스로 최신으로 다시 엽니다 */(function(){var B="20261204181359",p=location.protocol;if(p!=="http:"&&p!=="https:")return;var R=(/\/(v2|r2)\//.test(location.pathname)?"../":"")+"build.txt";function chk(){if(!window.fetch)return;fetch(R+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!/^\d{14}$/.test(t)||t<=B)return;var q=new URLSearchParams(location.search);if(q.get("b")===t)return;q.set("b",t);location.replace(location.pathname+"?"+q.toString()+location.hash);}).catch(function(){});}chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한국보험금융 신채널 · Career Information Session</title>
 <meta name="description" content="사람(人)을 지원(支)하는 회사, 한국보험금융 신채널. 커리어패스, 신인 지원, 교육, 영업 플랫폼 한보금ON, 모집 안내.">
@@ -773,12 +773,12 @@ header.small .hd{height:60px}
 .ap3 p{font-size:14px;color:rgba(255,255,255,.78);margin-top:6px}
 .ap-note{margin-top:20px;font-size:13px;color:rgba(255,255,255,.6)}
 /* 첫 화면 앞 연출: 운무 · 문구 · 번개 */
-.intro{position:fixed;inset:0;z-index:300;overflow:hidden;background:#07101F;cursor:pointer}
+.intro{position:fixed;inset:0;z-index:300;overflow:hidden;background:#1B2737;cursor:pointer}
 .intro img{display:block;pointer-events:none;user-select:none}
 .it-sky{position:absolute;inset:0;--r:0%;--x:56%;--y:52%}
 .intro.open .it-sky{-webkit-mask-image:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 18%));mask-image:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 18%))}
 .it-fog,.it-mist{position:absolute;inset:0;will-change:transform,opacity,filter}
-.it-fog img,.it-mist img{width:100%;height:100%;object-fit:cover}
+.it-fog img,.it-mist img{width:100%;height:100%;object-fit:cover;filter:saturate(.35) brightness(1.22) contrast(.95)}
 .it-mist{opacity:.5;mix-blend-mode:screen}
 .it-mist.m2 img{transform:scaleX(-1)}
 .it-mist.m3{opacity:0;mix-blend-mode:screen}
@@ -786,8 +786,9 @@ header.small .hd{height:60px}
 .it-txt .t1{font:800 clamp(30px,5.4vw,78px)/1.25 'Nanum Myeongjo','Gowun Batang',serif;letter-spacing:.02em;text-shadow:0 0 24px rgba(10,24,48,.9),0 0 60px rgba(180,200,230,.25);white-space:nowrap}
 .it-txt .t1 i{font-style:normal;display:inline-block;opacity:0}
 .it-txt .t2{margin-top:clamp(14px,2vw,26px);font:700 clamp(15px,1.7vw,24px) 'Nanum Myeongjo','Gowun Batang',serif;letter-spacing:.32em;color:var(--gold-l);opacity:0;text-shadow:0 0 18px rgba(10,24,48,.9)}
-.it-bolt{position:absolute;left:56%;top:-6vh;height:112vh;width:auto;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 0 18px rgba(200,220,255,.7));clip-path:inset(0 0 100% 0)}
-.it-flash{position:absolute;inset:0;background:radial-gradient(circle at 56% 40%,#fff 0,#EAF2FF 35%,rgba(205,155,52,.55) 75%);opacity:0;mix-blend-mode:screen;pointer-events:none}
+.it-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.it-sun{position:absolute;inset:-10%;background:radial-gradient(circle at 56% 44%,rgba(255,251,240,.95) 0,rgba(255,238,196,.6) 14%,rgba(230,207,151,.26) 34%,rgba(230,207,151,0) 62%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.it-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#F6F9FC 0,#E6EDF5 55%,#CBD7E4 100%);opacity:0;pointer-events:none}
 .it-gate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#F2F5FA;text-align:center;pointer-events:none;z-index:2;opacity:0}
 .it-gate .ig-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(230,207,151,.6);background:rgba(10,24,48,.45);color:var(--gold-l)}
 .it-gate b{font:800 clamp(20px,2.2vw,28px) 'Gothic A1',sans-serif;letter-spacing:.04em;text-shadow:0 0 18px rgba(10,24,48,.9)}
@@ -795,7 +796,7 @@ header.small .hd{height:60px}
 #intro .snd-intro{display:none!important}
 .it-skip{position:absolute;right:24px;bottom:24px;z-index:2;border:1px solid rgba(255,255,255,.35);background:rgba(10,24,48,.4);color:rgba(255,255,255,.8);font:600 13px 'IBM Plex Sans KR';padding:7px 14px;border-radius:999px;cursor:pointer}
 .it-skip:hover{background:rgba(205,155,52,.35);color:#fff}
-@media (max-width:760px){.it-bolt{left:60%;height:100vh;top:0}.it-sky{--x:60%}.it-txt .t1{white-space:normal;font-size:clamp(28px,8.4vw,40px)}.it-txt .t2{letter-spacing:.16em}}
+@media (max-width:760px){.it-sky{--x:60%}.it-txt .t1{white-space:normal;font-size:clamp(28px,8.4vw,40px)}.it-txt .t2{letter-spacing:.16em}}
 /* AI보장분석 기본형·고급형 · 샘플 제안서 · 금융계산기 */
 .aikit{margin-top:56px}
 .ak-head h3{font:800 clamp(22px,2.8vw,32px)/1.4 'Gothic A1';color:var(--navy)}
@@ -1407,7 +1408,8 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);font-size:14px;paddin
     <div class="it-txt"><p class="t1"><i>한</i><i>&nbsp;</i><i>치</i><i>&nbsp;</i><i>앞</i><i>이</i><i>&nbsp;</i><i>보</i><i>이</i><i>지</i><i>&nbsp;</i><i>않</i><i>는</i><i>&nbsp;</i><i>오</i><i>늘</i><i>,</i></p><p class="t2">길을 밝히는 이름이 있습니다</p></div>
     <div class="it-mist m3"><img src="../img/intro-fog.jpg" alt=""></div>
   </div>
-  <img class="it-bolt" src="../img/intro-bolt.webp" alt="">
+  <canvas class="it-snow" aria-hidden="true"></canvas>
+  <div class="it-sun"></div>
   <div class="it-flash"></div>
   <div class="it-gate" aria-hidden="true">
     <span class="ig-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
@@ -2518,7 +2520,7 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);font-size:14px;paddin
           <p>지원 제도와 혜택은 회사 규정에 따르며 변경될 수 있습니다. 제시된 내용은 소득을 보장하지 않습니다.</p>
         </div>
         <p style="margin-top:20px;font-size:12px">COPYRIGHT © 2016~ Korea Insurance &amp; Finance. ALL RIGHTS RESERVED.</p>
-        <p class="ver" style="margin-top:6px;font-size:12px;color:#E6CF97">신채널 홈페이지 리쿠르팅용 2 · v2.2 (2026.12.01)</p>
+        <p class="ver" style="margin-top:6px;font-size:12px;color:#E6CF97">신채널 홈페이지 리쿠르팅용 2 · v2.3 (2026.12.04)</p>
       </div>
     </div>
   </div>
@@ -2623,12 +2625,12 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);font-size:14px;paddin
 })();
 
 </script>
-<script src="../js/sound.js?b=20261201153450"></script>
-<script src="../js/branches.js?b=20261201153450"></script>
-<script src="../js/korea-map.js?b=20261201153450"></script>
-<script src="../js/kmap.js?b=20261201153450"></script>
-<script src="../js/reveal-lib.js?b=20261201153450"></script>
-<script src="../js/present.js?b=20261201153450"></script>
+<script src="../js/sound.js?b=20261204181359"></script>
+<script src="../js/branches.js?b=20261204181359"></script>
+<script src="../js/korea-map.js?b=20261204181359"></script>
+<script src="../js/kmap.js?b=20261204181359"></script>
+<script src="../js/reveal-lib.js?b=20261204181359"></script>
+<script src="../js/present.js?b=20261204181359"></script>
 <script>
 /* 당신 곁에 한국보험금융: 지도 2개 + 지사 카드 (카드 ↔ 지도 점 함께 강조) */
 (function(){
@@ -2691,24 +2693,55 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);font-size:14px;paddin
 </script>
 <script>
 /* 첫 화면 앞 연출: 화면을 누르면 시작 (약 9초, 다시 누르면 건너뜀)
-   0~5초 짙은 운무가 흐르고 문구가 한 글자씩 피어오름 → 5초 큰 번개, 글자가 부서짐
-   → 번개 맞은 자리부터 운무에 구멍이 뚫리고 구름 속을 뚫고 나가듯 첫 화면이 다가옴
-   '움직임 줄이기' 설정에서도 보이도록 Web Animations로 움직임 */
+   0~5초 눈폭풍이 몰아치고 문구가 한 글자씩 피어오름 (중간에 돌풍 두 번)
+   → 5초 눈보라가 가장 거세져 앞이 하얗게 막히고 글자가 바람에 흩날림
+   → 바람이 잦아들어 눈이 천천히 내리고 햇살이 비침 → 가운데부터 구름이 걷히며 첫 화면
+   '움직임 줄이기' 설정에서도 보이도록 Web Animations와 캔버스로 움직임 */
 (function(){
   var it=document.getElementById('intro');if(!it)return;
   if(!it.animate){it.remove();return;}
   var q=function(c){return it.querySelector(c)},sky=q('.it-sky'),fog=q('.it-fog'),m1=q('.m1'),m2=q('.m2'),m3=q('.m3'),
-      t1=[].slice.call(it.querySelectorAll('.t1 i')),t2=q('.t2'),bolt=q('.it-bolt'),fl=q('.it-flash'),hero=document.querySelector('.cis');
+      t1=[].slice.call(it.querySelectorAll('.t1 i')),t2=q('.t2'),cv=q('.it-snow'),sun=q('.it-sun'),fl=q('.it-flash'),hero=document.querySelector('.cis');
   var root=document.documentElement,ov=root.style.overflow;root.style.overflow='hidden';
   var done=false,tms=[],raf=0,T=0,t00=performance.now();
   function A(el,k,o){return el.animate(k,Object.assign({fill:'forwards',easing:'ease-in-out'},o));}
   function at(ms,f){tms.push(setTimeout(f,ms));}
+
+  /* 눈송이: 바람 세기(wind)·눈의 양(dens)·잔잔함(calm)을 목표값으로 천천히 바꿔 가며 그림 */
+  var cx=cv.getContext('2d'),W=1,H=1,dpr=Math.min(2,window.devicePixelRatio||1),P=[],sraf=0,last=0;
+  var S={wind:.3,dens:.3,calm:0,a:1},G={wind:.3,dens:.3,calm:0,a:1};
+  function size(){W=it.clientWidth||innerWidth;H=it.clientHeight||innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);}
+  size();addEventListener('resize',size);
+  function flake(p,any){p=p||{};var z=Math.random();p.z=z;p.r=.8+z*z*3.6;p.s=.55+Math.random()*.9;p.ph=Math.random()*6.283;
+    if(any){p.x=Math.random()*W;p.y=Math.random()*H;}
+    else if(Math.random()<Math.min(.85,S.wind*.7)){p.x=-30-Math.random()*60;p.y=Math.random()*H;}   /* 바람이 세면 왼쪽에서 몰려 들어옴 */
+    else{p.x=Math.random()*(W+200)-100;p.y=-10-Math.random()*40;}
+    return p;}
+  var N=Math.round(Math.max(260,Math.min(1100,W*H/1700)));for(var i=0;i<N;i++)P.push(flake(null,true));
+  function draw(now){
+    var dt=last?Math.min(3,(now-last)/16.7):1;last=now;
+    for(var k in G)S[k]+=(G[k]-S[k])*Math.min(1,.045*dt);
+    cx.clearRect(0,0,W,H);cx.lineCap='round';
+    var on=Math.round(P.length*S.dens),wd=S.wind,cl=S.calm;
+    for(var j=0;j<on;j++){var p=P[j],sp=(.8+p.z*2.4)*p.s,
+        vx=(wd*15*sp+Math.sin(now/650+p.ph)*(.5+cl*.9))*dt,vy=(1.9*sp*(1-cl*.6)+wd*3.2*sp)*dt;
+      p.x+=vx;p.y+=vy;
+      if(p.y>H+12||p.x>W+50||p.x<-120){flake(p,false);continue;}
+      var al=(.35+p.z*.6)*S.a;
+      cx.fillStyle='rgba(242,247,252,'+al+')';
+      if(wd>.9&&p.z>.55){var L=Math.min(p.r*4.5,Math.abs(vx)*.45)/(Math.abs(vx)||1);cx.strokeStyle=cx.fillStyle;cx.lineWidth=p.r*1.8;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-vx*L,p.y-vy*L);cx.stroke();}   /* 가까운 굵은 눈송이만 바람에 살짝 번짐 */
+      else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();}
+    }
+    sraf=requestAnimationFrame(draw);
+  }
+  sraf=requestAnimationFrame(draw);
+
   function finish(){if(done)return;done=true;tms.forEach(clearTimeout);cancelAnimationFrame(raf);
     var a=it.animate([{opacity:getComputedStyle(it).opacity},{opacity:0}],{duration:400,fill:'forwards'});
-    a.onfinish=function(){it.remove();root.style.overflow=ov;};
+    a.onfinish=function(){cancelAnimationFrame(sraf);removeEventListener('resize',size);it.remove();root.style.overflow=ov;};
     if(!it.classList.contains('open')&&window.heroShow)window.heroShow(0);
-    if(window.SND)SND.startBgm(T&&performance.now()-t00>T?1600:400);}
-  /* 입장 전: 운무가 천천히 흐르고 「화면을 눌러 입장하세요」 (브라우저가 소리를 막는 첫 방문자도 천둥을 듣도록)
+    if(window.SND){SND.calm();SND.startBgm(T&&performance.now()-t00>T?1600:400);}}
+  /* 입장 전: 눈이 조용히 흩날리고 「화면을 눌러 입장하세요」 (브라우저가 소리를 막는 첫 방문자도 눈폭풍 소리를 듣도록)
      소리가 이미 허용된 브라우저는 안내 없이 바로 시작 */
   var started=false,gate=q('.it-gate'),idle=[
     fog.animate([{transform:'scale(1.06)'},{transform:'scale(1.1) translateX(-1%)'}],{duration:9000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}),
@@ -2719,31 +2752,42 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);font-size:14px;paddin
   function go(){
     if(started)return;started=true;t00=performance.now();idle.forEach(function(a){a.cancel()});
     gate.animate([{opacity:1},{opacity:0,transform:'translate(-50%,-50%) scale(.92)'}],{duration:500,fill:'forwards'});
-    /* 운무가 계속 흐름 */
-    A(fog,[{transform:'scale(1.06)'},{transform:'scale(1.2) translateX(-2%)'}],{duration:7400,easing:'linear'});
-    A(m1,[{transform:'translateX(-8%) scale(1.25)'},{transform:'translateX(8%) scale(1.34)'}],{duration:8000,easing:'linear'});
-    A(m2,[{transform:'translateX(7%) scale(1.35)',opacity:.3},{transform:'translateX(-9%) scale(1.44)',opacity:.6}],{duration:8000,easing:'linear'});
-    /* 1.1초~: 문구가 운무 속에서 한 글자씩 피어오름 */
-    t1.forEach(function(c,k){A(c,[{opacity:0,filter:'blur(14px)',transform:'translateY(14px) scale(1.15)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:1100,delay:1100+k*95,easing:'cubic-bezier(.2,.7,.2,1)'})});
+    if(window.SND)SND.blizzard();
+    G.wind=.75;G.dens=.7;
+    /* 눈구름이 바람에 빠르게 밀려감 */
+    A(fog,[{transform:'scale(1.06)'},{transform:'scale(1.2) translateX(-4%)'}],{duration:7400,easing:'linear'});
+    A(m1,[{transform:'translateX(-8%) scale(1.25)'},{transform:'translateX(14%) scale(1.34)'}],{duration:7000,easing:'linear'});
+    A(m2,[{transform:'translateX(7%) scale(1.35)',opacity:.3},{transform:'translateX(-14%) scale(1.44)',opacity:.65}],{duration:7000,easing:'linear'});
+    /* 1.1초~: 문구가 눈보라 속에서 한 글자씩 피어오름 */
+    t1.forEach(function(c,k){A(c,[{opacity:0,filter:'blur(14px)',transform:'translateX(-18px) scale(1.15)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:1100,delay:1100+k*95,easing:'cubic-bezier(.2,.7,.2,1)'})});
     A(t2,[{opacity:0,filter:'blur(8px)',letterSpacing:'.6em'},{opacity:1,filter:'blur(0)',letterSpacing:'.32em'}],{duration:1400,delay:3300,easing:'ease-out'});
-    /* 문구 위로 옅은 안개가 한 번 지나감 */
-    A(m3,[{opacity:0,transform:'translateX(30%) scale(1.5)'},{opacity:.35,transform:'translateX(0) scale(1.5)'},{opacity:0,transform:'translateX(-30%) scale(1.5)'}],{duration:3200,delay:1600,easing:'linear',fill:'none'});
-    /* 2.2초 · 3.9초: 멀리서 번쩍 */
-    [2200,3900].forEach(function(ms,k){at(ms,function(){fl.animate([{opacity:0},{opacity:k?.28:.18},{opacity:0},{opacity:k?.16:.1},{opacity:0}],{duration:440});if(window.SND)SND.rumble(k?.7:.4);})});
-    /* 5.0초: 큰 번개 */
+    /* 문구 위로 눈안개가 한 번 휩쓸고 지나감 */
+    A(m3,[{opacity:0,transform:'translateX(-30%) scale(1.5)'},{opacity:.4,transform:'translateX(0) scale(1.5)'},{opacity:0,transform:'translateX(30%) scale(1.5)'}],{duration:2600,delay:1600,easing:'linear',fill:'none'});
+    /* 2.2초 · 3.9초: 돌풍 (눈발이 확 몰아치고 화면이 하얗게 번짐) */
+    [2200,3900].forEach(function(ms,k){at(ms,function(){
+      G.wind=k?1.3:1.05;G.dens=k?.9:.8;at(900,function(){if(performance.now()-t00<T){G.wind=k?.95:.8;}});
+      fl.animate([{opacity:0},{opacity:k?.32:.22},{opacity:0}],{duration:1100,easing:'ease-in-out'});
+      [sky,cv].forEach(function(e){e.animate([{transform:'scale(1.02)'},{transform:'scale(1.02) translate(-5px,2px)'},{transform:'scale(1.02) translate(4px,-2px)'},{transform:'none'}],{duration:420});});
+      if(window.SND)SND.gust(k?.8:.55);})});
+    /* 5.0초: 눈보라가 가장 거세져 앞이 하얗게 막힘, 글자가 바람에 흩날림 */
     T=5000;
     at(T,function(){
-      if(window.SND)SND.thunder();
-      bolt.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0% 0)'}],{duration:110,easing:'ease-out',fill:'forwards'});
-      bolt.animate([{opacity:1},{opacity:.3},{opacity:1},{opacity:.7},{opacity:0}],{duration:1100,delay:120,fill:'forwards'});
-      fl.animate([{opacity:0},{opacity:1},{opacity:.35},{opacity:.9},{opacity:0}],{duration:700,delay:50,easing:'ease-out',fill:'forwards'});
-      it.animate([{transform:'none'},{transform:'translate(-9px,6px)'},{transform:'translate(7px,-5px)'},{transform:'translate(-4px,3px)'},{transform:'none'}],{duration:360,delay:70});
-      [fog,m1,m2].forEach(function(el){el.animate([{filter:'brightness(1)'},{filter:'brightness(2.6)'},{filter:'brightness(1.3)'}],{duration:650,fill:'forwards'})});
-      /* 글자가 하얗게 달아오르다 사방으로 부서짐 */
-      t1.concat([t2]).forEach(function(c,k){var dx=(Math.random()-.5)*260,dy=(Math.random()-.3)*-220,rt=(Math.random()-.5)*70;
-        c.animate([{opacity:1,filter:'blur(0) brightness(1)',transform:'none',color:'#fff'},{opacity:1,filter:'blur(0) brightness(3)',transform:'none',offset:.18},{opacity:0,filter:'blur(10px) brightness(1)',transform:'translate('+dx+'px,'+dy+'px) rotate('+rt+'deg) scale(1.6)'}],{duration:900,delay:120+Math.random()*120,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'});});
+      G.wind=1.7;G.dens=1;
+      if(window.SND)SND.gust(1);
+      fl.animate([{opacity:0},{opacity:.9}],{duration:900,easing:'ease-in',fill:'forwards'});
+      [sky,cv].forEach(function(e){e.animate([{transform:'scale(1.02)'},{transform:'scale(1.02) translate(-7px,3px)'},{transform:'scale(1.02) translate(6px,-3px)'},{transform:'scale(1.02) translate(-3px,2px)'},{transform:'none'}],{duration:600});});
+      t1.concat([t2]).forEach(function(c,k){var dx=220+Math.random()*520,dy=(Math.random()-.4)*160,rt=(Math.random()-.3)*60;
+        c.animate([{opacity:1,filter:'blur(0)',transform:'none'},{opacity:0,filter:'blur(12px)',transform:'translate('+dx+'px,'+dy+'px) rotate('+rt+'deg) scale(1.3)'}],{duration:1000,delay:60+k*28+Math.random()*80,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});});
     });
-    /* 5.25초: 번개 맞은 자리부터 운무에 구멍 → 구름을 뚫고 나가듯 첫 화면 */
+    /* 5.9초: 바람이 잦아들고 하늘이 갬 — 눈이 천천히 내리고 햇살이 비침 */
+    at(T+900,function(){
+      G.wind=.06;G.dens=.32;G.calm=1;
+      if(window.SND)SND.calm();
+      fl.animate([{opacity:.9},{opacity:0}],{duration:1700,easing:'ease-out',fill:'forwards'});
+      sun.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:2000,easing:'ease-out',fill:'forwards'});
+      [fog,m1,m2].forEach(function(el){el.animate([{filter:'brightness(1)'},{filter:'brightness(1.35) sepia(.25)'}],{duration:1600,fill:'forwards'})});
+    });
+    /* 7.25초: 햇살 비치는 가운데부터 구름이 걷히며 첫 화면 */
     at(T+2250,function(){
       it.style.background='transparent';it.classList.add('open');
       if(window.heroShow)window.heroShow(0);
@@ -2751,7 +2795,9 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);font-size:14px;paddin
       (function step(now){var k=Math.min(1,(now-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
         sky.style.setProperty('--r',(e*150)+'%');if(k<1)raf=requestAnimationFrame(step);})(t0);
       [fog,m1,m2].forEach(function(el,n){el.animate([{transform:'scale(1.2)'},{transform:'scale('+(2.6+n*.4)+')'}],{duration:1500,easing:'cubic-bezier(.55,0,.35,1)',fill:'forwards'})});
-      if(hero)hero.animate([{transform:'scale(1.14)',filter:'brightness(1.8) blur(3px)'},{transform:'none',filter:'none'}],{duration:1700,easing:'cubic-bezier(.2,.7,.2,1)'});
+      sun.animate([{opacity:1},{opacity:.35}],{duration:1600,fill:'forwards'});
+      G.a=.55;
+      if(hero)hero.animate([{transform:'scale(1.1)',filter:'brightness(1.5) blur(3px)'},{transform:'none',filter:'none'}],{duration:1700,easing:'cubic-bezier(.2,.7,.2,1)'});
     });
     at(T+3850,finish);
   }

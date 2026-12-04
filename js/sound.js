@@ -1,8 +1,9 @@
-/* 신채널 홈페이지 소리: 첫 연출의 천둥 소리 + 첫 화면부터 잔잔하고 밝은 배경음악(BGM)
+/* 신채널 홈페이지 소리: 첫 연출의 눈폭풍 소리(1탄·CIS용) + 첫 화면부터 잔잔하고 밝은 배경음악(BGM)
    - 음원 파일 없이 브라우저가 그 자리에서 직접 만들어 내는 소리입니다(저작권 걱정 없음).
    - 브라우저는 사용자가 한 번 누르기 전에는 소리를 막을 수 있어, 그때는 「소리 켜기」 버튼을 보여 줍니다.
    - 왼쪽 아래 ♪ 버튼으로 켜고 끌 수 있고, 끈 상태는 다음 방문에도 기억합니다.
-   쓰는 법: window.SND.rumble(세기 0~1) · SND.thunder() · SND.startBgm(늦춤ms) */
+   쓰는 법: SND.blizzard() 눈폭풍 시작 · SND.gust(세기 0~1) 돌풍 · SND.calm() 잦아들며 맑은 종소리 · SND.startBgm(늦춤ms)
+   (예전 천둥 SND.rumble · SND.thunder도 남겨 둠) */
 (function(){
   var AC=window.AudioContext||window.webkitAudioContext;
   var KEY='sc_sound_off';
@@ -10,7 +11,7 @@
   function wr(v){try{v?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(e){}}
   var off=rd(), ctx=null, master=null, fxBus=null, musBus=null, verb=null, bgmOn=false, bgmWanted=false, schedT=0, timer=0, step=0, btn=null;
 
-  if(!AC){window.SND={rumble:function(){},thunder:function(){},startBgm:function(){},unlocked:function(){return false}};return;}
+  if(!AC){var nf=function(){};window.SND={rumble:nf,thunder:nf,blizzard:nf,gust:nf,calm:nf,startBgm:nf,unlocked:function(){return false}};return;}
 
   /* ── 기본 준비 ── */
   function init(){
@@ -46,7 +47,7 @@
     if(ctx.state!=='running'){var p=ctx.resume();if(p&&p.then)p.then(after);} else after();
   }
   var warmed=false;
-  function after(){ if(running()){ if(!warmed){warmed=true;noise(6,'brown');noise(1,'white');} /* 천둥 재료를 미리 만들어 번개와 동시에 울리게 */
+  function after(){ if(running()){ if(!warmed){warmed=true;noise(6,'brown');noise(6,'white');noise(1,'white');} /* 바람·천둥 재료를 미리 만들어 연출과 동시에 울리게 */
     if(bgmWanted&&!bgmOn&&!off)bgmGo(600); paint(); } }
 
   /* ── 천둥 ── */
@@ -95,6 +96,52 @@
     },[lp2]);
     lp2.frequency.setValueAtTime(380,t+.5);lp2.frequency.exponentialRampToValueAtTime(80,t+6);
     toFx(rr.g,1);rr.s.start(t+.5,Math.random()*2);rr.s.stop(t+7);
+  }
+
+  /* ── 눈폭풍: 휘몰아치는 바람(우우웅·휘이잉) + 눈 알갱이가 부딪히는 소리, 잦아들면 맑은 종소리 ── */
+  var bz=null;
+  function hold(p,n){if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(n);else{var v=p.value;p.cancelScheduledValues(n);p.setValueAtTime(v,n);}}
+  function blizzard(){
+    if(!running()||off||bz)return;
+    var t=ctx.currentTime+.05;bz={src:[],h:[],k:1};
+    var out=ctx.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.6,t+1.4);out.gain.linearRampToValueAtTime(.85,t+4.8);
+    out.connect(fxBus);var w=ctx.createGain();w.gain.value=.3;out.connect(w);w.connect(verb);bz.out=out;
+    function loop(buf,filt,gain){var s=ctx.createBufferSource();s.buffer=buf;s.loop=true;var node=s;
+      filt.forEach(function(f){node.connect(f);node=f;});var g=ctx.createGain();g.gain.value=gain;node.connect(g);g.connect(out);
+      s.start(t,Math.random()*3);bz.src.push(s);return g;}
+    /* 우우웅: 낮게 몰아치는 바람의 몸통 */
+    bz.lp=bq('lowpass',650,.5);bz.body=loop(noise(6,'brown'),[bz.lp],1.2);
+    /* 휘이잉: 틈새로 새는 바람 소리 세 겹 (높낮이가 계속 바뀜) */
+    [[420,8],[760,11],[1250,14]].forEach(function(a){var b=bq('bandpass',a[0],a[1]);bz.h.push({b:b,g:loop(noise(6,'white'),[b],.3),f:a[0]});});
+    /* 사아아: 얼굴을 때리는 눈 알갱이 */
+    bz.hp=bq('highpass',4200,.7);bz.hiss=loop(noise(6,'white'),[bz.hp],.08);
+    function wobble(){if(!bz||bz.end)return;var n=ctx.currentTime,k=bz.k;
+      bz.h.forEach(function(h){h.b.frequency.setTargetAtTime(h.f*(.65+Math.random()*.9)*(.85+k*.15),n,.3);h.g.gain.setTargetAtTime((.12+Math.random()*.38)*k,n,.25);});
+      bz.body.gain.setTargetAtTime((.85+Math.random()*.45)*k,n,.35);
+      bz.lp.frequency.setTargetAtTime(420+Math.random()*380+k*260,n,.35);
+      bz.hiss.gain.setTargetAtTime((.05+Math.random()*.05)*k,n,.2);}
+    wobble();bz.timer=setInterval(wobble,380);
+  }
+  /* 돌풍: 바람이 확 몰아치는 소리 (power 1이면 가장 거셈) */
+  function gust(power){
+    if(!bz||bz.end||!running())return;power=power||.6;var n=ctx.currentTime;
+    bz.k=1+power*1.1;setTimeout(function(){if(bz&&!bz.end)bz.k=1+power*.45;},1100);
+    hold(bz.out.gain,n);bz.out.gain.linearRampToValueAtTime(.85+power*.35,n+.3);bz.out.gain.setTargetAtTime(.8+power*.15,n+.9,.7);
+    var bp=bq('bandpass',260,1.1),r=src(noise(1,'white'),n,function(p,tt){p.linearRampToValueAtTime(.55*power,tt+.28);p.setTargetAtTime(0,tt+.7,.4);},[bp]);
+    bp.frequency.setValueAtTime(260,n);bp.frequency.exponentialRampToValueAtTime(2400+power*800,n+.45);bp.frequency.exponentialRampToValueAtTime(500,n+1.6);
+    r.s.loop=true;toFx(r.g,.5);r.s.start(n);r.s.stop(n+2.4);
+  }
+  /* 잦아듦: 바람이 멎고 하늘이 개며 맑은 종소리 */
+  function calm(){
+    if(!bz||bz.end)return;bz.end=true;clearInterval(bz.timer);var n=ctx.currentTime,b=bz;
+    hold(b.out.gain,n);b.out.gain.setTargetAtTime(0,n+.15,.85);
+    b.h.forEach(function(h){h.b.frequency.setTargetAtTime(h.f*.6,n,.8);});b.lp.frequency.setTargetAtTime(220,n,.9);
+    setTimeout(function(){b.src.forEach(function(s){try{s.stop()}catch(e){}});if(bz===b)bz=null;},6000);
+    if(off)return;
+    [88,91,95,100,103].forEach(function(m,i){var tt=n+.7+i*.28,o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();
+      o.type='sine';o.frequency.value=hz(m);o2.type='sine';o2.frequency.value=hz(m)*2.01;g2.gain.value=.15;
+      g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.075-i*.008,tt+.01);g.gain.exponentialRampToValueAtTime(.0004,tt+2.6);
+      o2.connect(g2);g2.connect(g);o.connect(g);toFx(g,.9);o.start(tt);o2.start(tt);o.stop(tt+2.8);o2.stop(tt+2.8);});
   }
 
   /* ── 배경음악: 잔잔하고 밝은 피아노·현악 느낌 (72 BPM, C–G–Am–F 계열) ── */
@@ -220,6 +267,6 @@
   /* 소리 잠금 상태를 미리 확인 (재방문 등으로 바로 켜지는 브라우저도 있음) */
   try{init();if(ctx.state!=='running')ctx.resume();}catch(e){}
 
-  window.SND={rumble:rumble,thunder:thunder,startBgm:startBgm,unlocked:running,setOff:setOff};
+  window.SND={rumble:rumble,thunder:thunder,blizzard:blizzard,gust:gust,calm:calm,startBgm:startBgm,unlocked:running,setOff:setOff};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();

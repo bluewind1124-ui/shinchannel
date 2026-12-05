@@ -188,9 +188,42 @@
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+dur);
     o.connect(g);g.connect(musBus);o.start(t);o.stop(t+dur+.1);
   }
+
+  /* ── 크리스마스판 배경음: 징글벨 (1857년 곡, 저작권 만료 · 음원 파일 없이 직접 연주) ──
+     페이지에서 sound.js 보다 먼저 window.SND_SONG='jingle' 을 적으면 이 곡이 나옵니다. */
+  var JB_E=60/112/2; /* 8분음표 (1분에 112박) */
+  var JB_M=[[76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],
+            [77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[76,2],[74,2],[74,2],[76,2],[74,4],[79,4],
+            [76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],
+            [77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[79,2],[79,2],[77,2],[74,2],[72,8]];
+  var JB_C=[ /* 마디별 화음 */
+    {b:48,c:[60,64,67]},{b:48,c:[60,64,67]},{b:48,c:[60,64,67]},{b:48,c:[60,64,67]},
+    {b:41,c:[60,65,69]},{b:48,c:[60,64,67]},{b:50,c:[62,66,69]},{b:43,c:[59,62,67]},
+    {b:48,c:[60,64,67]},{b:48,c:[60,64,67]},{b:48,c:[60,64,67]},{b:48,c:[60,64,67]},
+    {b:41,c:[60,65,69]},{b:48,c:[60,64,67]},{b:43,c:[59,62,65]},{b:48,c:[60,64,67]}];
+  var JB_AT={};(function(){var k=0;JB_M.forEach(function(n){JB_AT[k]=n;k+=n[1];});})();
+  function sleigh(t,v){ /* 썰매 방울 */
+    var hp=bq('highpass',7000,.7);
+    var r=src(noise(1,'white'),t,function(p,tt){p.linearRampToValueAtTime(v,tt+.004);p.exponentialRampToValueAtTime(.0005,tt+.12);},[hp]);
+    r.g.connect(musBus);r.s.start(t,Math.random()*.8);r.s.stop(t+.2);
+  }
+  function schedJingle(){
+    while(schedT<ctx.currentTime+1.2){
+      var i=step%128,bar=Math.floor(i/8),k=i%8,ch=JB_C[bar],t=schedT,lap=Math.floor(step/128);
+      if(k===0){pad(ch.c[0],t,JB_E*8);pad(ch.c[1],t,JB_E*8);pad(ch.c[2],t,JB_E*8);bass(ch.b,t,JB_E*3);}
+      if(k===4)bass(ch.b+7,t,JB_E*3);
+      if(k===2||k===6){bell(ch.c[1]+12,t,.022,.5);bell(ch.c[2]+12,t,.018,.5);} /* 쿵-짝 반주 */
+      if(k%2===0)sleigh(t,k%4===0?.05:.03);
+      var n=JB_AT[i];
+      if(n){bell(n[0],t,.075,Math.max(.6,JB_E*n[1]*1.4));if(lap%2===1)bell(n[0]+12,t,.025,1.2);} /* 두 번째 바퀴엔 위 옥타브가 겹쳐 반짝임 */
+      schedT+=JB_E;step++;
+      if(i===127)schedT+=JB_E*8; /* 한 바퀴 끝나면 한 마디 쉼 */
+    }
+  }
   var ARP=[0,1,2,1,3,2,1,2];
   function sched(){
     if(!bgmOn)return;
+    if(window.SND_SONG==='jingle')return schedJingle();
     while(schedT<ctx.currentTime+1.2){
       var bar=Math.floor(step/8)%CH.length,i=step%8,ch=CH[bar],t=schedT;
       if(i===0){pad(ch.c[0],t,E*8);pad(ch.c[1],t,E*8);pad(ch.c[2],t,E*8);bass(ch.b,t,E*7);}

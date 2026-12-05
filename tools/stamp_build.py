@@ -8,7 +8,7 @@
 import datetime, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ['index.html', 'v2/index.html', 'r2/index.html', 'branch.html', 'branches.html']
+PAGES = ['index.html', 'v2/index.html', 'r2/index.html', 'r2/xmas.html', 'branch.html', 'branches.html']
 BUILD = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
 
 def checker(build):

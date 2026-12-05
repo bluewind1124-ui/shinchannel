@@ -2,7 +2,7 @@
    - 음원 파일 없이 브라우저가 그 자리에서 직접 만들어 내는 소리입니다(저작권 걱정 없음).
    - 브라우저는 사용자가 한 번 누르기 전에는 소리를 막을 수 있어, 그때는 「소리 켜기」 버튼을 보여 줍니다.
    - 왼쪽 아래 ♪ 버튼으로 켜고 끌 수 있고, 끈 상태는 다음 방문에도 기억합니다.
-   쓰는 법: SND.blizzard() 눈폭풍 시작 · SND.gust(세기 0~1) 돌풍 · SND.calm() 잦아들며 맑은 종소리 · SND.startBgm(늦춤ms)
+   쓰는 법: SND.blizzard() 눈폭풍 시작(소리가 아직 안 열렸으면 열리는 즉시) · SND.gust(세기 0~1) 돌풍 · SND.calm() 잦아들며 맑은 종소리 · SND.startBgm(늦춤ms)
    (예전 천둥 SND.rumble · SND.thunder도 남겨 둠) */
 (function(){
   var AC=window.AudioContext||window.webkitAudioContext;
@@ -48,6 +48,7 @@
   }
   var warmed=false;
   function after(){ if(running()){ if(!warmed){warmed=true;noise(6,'brown');noise(6,'white');noise(1,'white');} /* 바람·천둥 재료를 미리 만들어 연출과 동시에 울리게 */
+    if(bzWanted)blizzardGo(); /* 눌렀을 때 못 울린 눈폭풍 소리를 지금 바로 */
     if(bgmWanted&&!bgmOn&&!off)bgmGo(600); paint(); } }
 
   /* ── 천둥 ── */
@@ -98,50 +99,63 @@
     toFx(rr.g,1);rr.s.start(t+.5,Math.random()*2);rr.s.stop(t+7);
   }
 
-  /* ── 눈폭풍: 휘몰아치는 바람(우우웅·휘이잉) + 눈 알갱이가 부딪히는 소리, 잦아들면 맑은 종소리 ── */
-  var bz=null;
+  /* ── 눈폭풍: 처음부터 거세게 몰아치는 바람(우우웅·쏴아아·휘이잉) + 눈 알갱이 소리, 잦아들면 환한 종소리 ──
+     화면을 누르는 순간에는 브라우저가 아직 소리를 여는 중일 수 있어, 그때는 기다렸다가 열리자마자 바로 울립니다. */
+  var bz=null,bzWanted=false;
   function hold(p,n){if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(n);else{var v=p.value;p.cancelScheduledValues(n);p.setValueAtTime(v,n);}}
-  function blizzard(){
-    if(!running()||off||bz)return;
-    var t=ctx.currentTime+.05;bz={src:[],h:[],k:1};
-    var out=ctx.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.6,t+1.4);out.gain.linearRampToValueAtTime(.85,t+4.8);
-    out.connect(fxBus);var w=ctx.createGain();w.gain.value=.3;out.connect(w);w.connect(verb);bz.out=out;
+  function blizzard(){bzWanted=true;if(off)return;if(!running()){unlock();return;}blizzardGo();}
+  function blizzardGo(){
+    if(bz||off||!bzWanted||!running())return;
+    var t=ctx.currentTime+.03;bz={src:[],h:[],k:1};
+    var out=ctx.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1.1,t+.35);out.gain.linearRampToValueAtTime(1.15,t+5);
+    out.connect(fxBus);var w=ctx.createGain();w.gain.value=.2;out.connect(w);w.connect(verb);bz.out=out;
     function loop(buf,filt,gain){var s=ctx.createBufferSource();s.buffer=buf;s.loop=true;var node=s;
       filt.forEach(function(f){node.connect(f);node=f;});var g=ctx.createGain();g.gain.value=gain;node.connect(g);g.connect(out);
-      s.start(t,Math.random()*3);bz.src.push(s);return g;}
+      s.start(t,Math.random()*5);bz.src.push(s);return g;}
     /* 우우웅: 낮게 몰아치는 바람의 몸통 */
-    bz.lp=bq('lowpass',650,.5);bz.body=loop(noise(6,'brown'),[bz.lp],1.2);
-    /* 휘이잉: 틈새로 새는 바람 소리 세 겹 (높낮이가 계속 바뀜) */
-    [[420,8],[760,11],[1250,14]].forEach(function(a){var b=bq('bandpass',a[0],a[1]);bz.h.push({b:b,g:loop(noise(6,'white'),[b],.3),f:a[0]});});
+    bz.lp=bq('lowpass',800,.5);bz.body=loop(noise(6,'brown'),[bz.lp],.9);
+    /* 쏴아아: 귀를 스치는 거센 바람 (휴대폰 스피커에서도 들리는 음역) */
+    bz.rb=bq('bandpass',650,.7);bz.roar=loop(noise(6,'white'),[bz.rb],.4);
+    /* 휘이잉: 틈새로 새는 바람 소리 네 겹 (높낮이가 계속 오르내림) */
+    [[340,9,1.1],[560,10,1.1],[880,12,1],[1400,14,.8]].forEach(function(a){var b=bq('bandpass',a[0],a[1]);bz.h.push({b:b,g:loop(noise(6,'white'),[b],a[2]*.5),f:a[0],v:a[2]});});
+    /* 삐이이: 가끔 날카롭게 우는 높은 바람 */
+    bz.wb=bq('bandpass',2400,22);bz.wh=loop(noise(6,'white'),[bz.wb],0);
     /* 사아아: 얼굴을 때리는 눈 알갱이 */
-    bz.hp=bq('highpass',4200,.7);bz.hiss=loop(noise(6,'white'),[bz.hp],.08);
-    function wobble(){if(!bz||bz.end)return;var n=ctx.currentTime,k=bz.k;
-      bz.h.forEach(function(h){h.b.frequency.setTargetAtTime(h.f*(.65+Math.random()*.9)*(.85+k*.15),n,.3);h.g.gain.setTargetAtTime((.12+Math.random()*.38)*k,n,.25);});
-      bz.body.gain.setTargetAtTime((.85+Math.random()*.45)*k,n,.35);
-      bz.lp.frequency.setTargetAtTime(420+Math.random()*380+k*260,n,.35);
-      bz.hiss.gain.setTargetAtTime((.05+Math.random()*.05)*k,n,.2);}
-    wobble();bz.timer=setInterval(wobble,380);
+    bz.hp=bq('highpass',3800,.7);bz.hiss=loop(noise(6,'white'),[bz.hp],.12);
+    /* 두두두: 바람이 귓전을 때리며 펄럭이는 낮은 떨림 */
+    bz.buf=loop(noise(6,'brown'),[bq('lowpass',150,.7)],.6);
+    [6.3,9.7].forEach(function(f){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.26;o.connect(g);g.connect(bz.buf.gain);o.start(t);bz.src.push(o);});
+    function wobble(){if(!bz||bz.end)return;var n=ctx.currentTime,k=bz.k,R=Math.random;
+      bz.h.forEach(function(h){h.b.frequency.setTargetAtTime(h.f*(.7+R()*.7)*(.8+k*.3),n,.35+R()*.4);h.g.gain.setTargetAtTime(h.v*(.2+R()*.9)*k,n,.3);});
+      bz.body.gain.setTargetAtTime((.7+R()*.45)*k,n,.35);bz.lp.frequency.setTargetAtTime(500+R()*500+k*300,n,.35);
+      bz.roar.gain.setTargetAtTime((.28+R()*.3)*k,n,.3);bz.rb.frequency.setTargetAtTime(450+R()*500+k*250,n,.4);
+      bz.wh.gain.setTargetAtTime(R()<.35?(.7+R()*1.4)*k:0,n,.25);bz.wb.frequency.setTargetAtTime(1900+R()*1300,n,.5);
+      bz.hiss.gain.setTargetAtTime((.09+R()*.09)*k,n,.2);}
+    bz.wob=wobble;wobble();bz.timer=setInterval(wobble,300);
   }
   /* 돌풍: 바람이 확 몰아치는 소리 (power 1이면 가장 거셈) */
   function gust(power){
     if(!bz||bz.end||!running())return;power=power||.6;var n=ctx.currentTime;
-    bz.k=1+power*1.1;setTimeout(function(){if(bz&&!bz.end)bz.k=1+power*.45;},1100);
-    hold(bz.out.gain,n);bz.out.gain.linearRampToValueAtTime(.85+power*.35,n+.3);bz.out.gain.setTargetAtTime(.8+power*.15,n+.9,.7);
-    var bp=bq('bandpass',260,1.1),r=src(noise(1,'white'),n,function(p,tt){p.linearRampToValueAtTime(.55*power,tt+.28);p.setTargetAtTime(0,tt+.7,.4);},[bp]);
-    bp.frequency.setValueAtTime(260,n);bp.frequency.exponentialRampToValueAtTime(2400+power*800,n+.45);bp.frequency.exponentialRampToValueAtTime(500,n+1.6);
-    r.s.loop=true;toFx(r.g,.5);r.s.start(n);r.s.stop(n+2.4);
+    bz.k=1+power*.9;bz.wob();setTimeout(function(){if(bz&&!bz.end)bz.k=1+power*.4;},1200);
+    hold(bz.out.gain,n);bz.out.gain.linearRampToValueAtTime(1.1+power*.25,n+.3);bz.out.gain.setTargetAtTime(1.05+power*.1,n+1,.7);
+    var bp=bq('bandpass',300,1.1),r=src(noise(6,'white'),n,function(p,tt){p.linearRampToValueAtTime(.8*power,tt+.3);p.setTargetAtTime(0,tt+.8,.45);},[bp]);
+    bp.frequency.setValueAtTime(300,n);bp.frequency.exponentialRampToValueAtTime(2600+power*800,n+.5);bp.frequency.exponentialRampToValueAtTime(600,n+1.8);
+    r.s.loop=true;toFx(r.g,.4);r.s.start(n,Math.random()*4);r.s.stop(n+2.8);
   }
-  /* 잦아듦: 바람이 멎고 하늘이 개며 맑은 종소리 */
+  /* 잦아듦: 바람이 멎고 하늘이 환하게 개며 맑은 종소리와 따뜻한 화음 */
   function calm(){
+    bzWanted=false;
     if(!bz||bz.end)return;bz.end=true;clearInterval(bz.timer);var n=ctx.currentTime,b=bz;
-    hold(b.out.gain,n);b.out.gain.setTargetAtTime(0,n+.15,.85);
-    b.h.forEach(function(h){h.b.frequency.setTargetAtTime(h.f*.6,n,.8);});b.lp.frequency.setTargetAtTime(220,n,.9);
-    setTimeout(function(){b.src.forEach(function(s){try{s.stop()}catch(e){}});if(bz===b)bz=null;},6000);
+    hold(b.out.gain,n);b.out.gain.setTargetAtTime(0,n+.1,.8);
+    b.h.forEach(function(h){h.b.frequency.setTargetAtTime(h.f*.55,n,.8);});b.lp.frequency.setTargetAtTime(220,n,.9);b.rb.frequency.setTargetAtTime(300,n,.8);b.wh.gain.setTargetAtTime(0,n,.2);
+    setTimeout(function(){b.src.forEach(function(s){try{s.stop()}catch(e){}});if(bz===b)bz=null;},6500);
     if(off)return;
-    [88,91,95,100,103].forEach(function(m,i){var tt=n+.7+i*.28,o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();
+    [72,76,79,84].forEach(function(m){var tt=n+.5,o=ctx.createOscillator(),g=ctx.createGain(),f=bq('lowpass',1800,.3);o.type='triangle';o.frequency.value=hz(m);
+      g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.03,tt+1.6);g.gain.setTargetAtTime(0,tt+2.6,1.1);o.connect(f);f.connect(g);toFx(g,.9);o.start(tt);o.stop(tt+8);});
+    [88,91,95,100,103].forEach(function(m,i){var tt=n+.9+i*.26,o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();
       o.type='sine';o.frequency.value=hz(m);o2.type='sine';o2.frequency.value=hz(m)*2.01;g2.gain.value=.15;
-      g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.075-i*.008,tt+.01);g.gain.exponentialRampToValueAtTime(.0004,tt+2.6);
-      o2.connect(g2);g2.connect(g);o.connect(g);toFx(g,.9);o.start(tt);o2.start(tt);o.stop(tt+2.8);o2.stop(tt+2.8);});
+      g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.09-i*.009,tt+.01);g.gain.exponentialRampToValueAtTime(.0004,tt+2.8);
+      o2.connect(g2);g2.connect(g);o.connect(g);toFx(g,.9);o.start(tt);o2.start(tt);o.stop(tt+3);o2.stop(tt+3);});
   }
 
   /* ── 배경음악: 잔잔하고 밝은 피아노·현악 느낌 (72 BPM, C–G–Am–F 계열) ── */

@@ -129,3 +129,81 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+/* 3차 샘플: 풍성한 트리 + 흰 구간 솔잎 갈랜드 + 색 있는 눈 + 리본 */
+(function(){
+  var seed=7;function R(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  var uid=0;
+  function richTree(){
+    seed=11;var id='rt'+(uid++),s='<svg viewBox="0 0 320 470"><defs>'+
+      '<radialGradient id="'+id+'h" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#FFD98A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>'+
+      '<linearGradient id="'+id+'g" x1="0" x2="1"><stop offset="0" stop-color="#0B3A27"/><stop offset=".45" stop-color="#1E7A4F"/><stop offset=".6" stop-color="#196A44"/><stop offset="1" stop-color="#082C1E"/></linearGradient>'+
+      '<radialGradient id="'+id+'b" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>'+
+      '<filter id="'+id+'l" x="-3" y="-3" width="7" height="7"><feGaussianBlur stdDeviation="2.6"/></filter>'+
+      '<linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2B0"/><stop offset="1" stop-color="#E0A928"/></linearGradient></defs>';
+    s+='<ellipse cx="160" cy="250" rx="160" ry="210" fill="url(#'+id+'h)"/>';
+    s+='<ellipse cx="160" cy="448" rx="118" ry="16" fill="#8E1A22"/><ellipse cx="160" cy="444" rx="110" ry="12" fill="#B3262E"/>';
+    s+='<rect x="146" y="405" width="28" height="40" fill="#5A3A22"/>';
+    var tiers=[[60,118,52],[95,170,74],[135,228,96],[178,288,116],[222,348,134],[268,410,150]],tips=[];
+    tiers.forEach(function(t,k){
+      var top=t[0],bot=t[1],w=t[2],n=9+k*2,pts=['M160 '+top];
+      for(var i=0;i<=n;i++){var x=160+w-(2*w)*i/n,y=bot-(i%2?14:0)+(i===0||i===n?-6:0);pts.push('L'+x.toFixed(1)+' '+y.toFixed(1));if(!(i%2))tips.push([x,y]);}
+      s+='<path d="'+pts.join(' ')+'Z" fill="url(#'+id+'g)"/>';
+      // 솔잎 결
+      for(var j=0;j<40+k*18;j++){var yy=top+18+R()*(bot-top-22),half=(yy-top)/(bot-top)*w*.92,xx=160+(R()*2-1)*half,a=(xx<160?-1:1)*(0.5+R()*.6),L=7+R()*7;
+        s+='<line x1="'+xx.toFixed(1)+'" y1="'+yy.toFixed(1)+'" x2="'+(xx+Math.sin(a)*L).toFixed(1)+'" y2="'+(yy+Math.cos(a)*L*.6).toFixed(1)+'" stroke="'+(R()<.5?'#2E8F5E':'#0E4A31')+'" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>';}
+    });
+    // 가지 끝 눈
+    tips.forEach(function(p){s+='<ellipse cx="'+p[0].toFixed(1)+'" cy="'+(p[1]-3).toFixed(1)+'" rx="'+(5+R()*4).toFixed(1)+'" ry="2.6" fill="#fff" opacity=".92"/>';});
+    // 구슬 갈랜드
+    [[110,150,212,128],[86,212,236,186],[70,272,252,244],[58,334,264,302],[66,392,256,364]].forEach(function(g){
+      for(var t=0;t<=1;t+=.035){var x=g[0]+(g[2]-g[0])*t,y=(1-t)*(1-t)*g[1]+2*(1-t)*t*(Math.max(g[1],g[3])+24)+t*t*g[3];s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.2" fill="#F2D27A"/>';}});
+    // 꼬마전구(따뜻한 빛)
+    for(var i=0;i<70;i++){var y=80+R()*325,half=(y-60)/350*150*.88,x=160+(R()*2-1)*half,c=['#FFF1B8','#FFD36B','#FFB2A0','#BDEBFF'][i%4],d=(R()*1.6).toFixed(2);
+      s+='<g class="tw" style="animation-delay:-'+d+'s"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="'+c+'" filter="url(#'+id+'l)"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="1.8" fill="#fff"/></g>';}
+    // 장식 공
+    var cols=['#C22B35','#E6C068','#C9CED6','#2F62B8','#C22B35','#E6C068'];
+    for(var i=0;i<22;i++){var y=110+R()*290,half=(y-60)/350*150*.8,x=160+(R()*2-1)*half,r=6+R()*6,c=cols[i%cols.length];
+      s+='<line x1="'+x.toFixed(1)+'" y1="'+(y-r-6).toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+(y-r).toFixed(1)+'" stroke="#E6C068" stroke-width="1"/>'+
+         '<rect x="'+(x-2.5).toFixed(1)+'" y="'+(y-r-3).toFixed(1)+'" width="5" height="4" fill="#D8B054"/>'+
+         '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+c+'"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="url(#'+id+'b)"/>';}
+    // 리본 장식
+    [[118,196],[206,262],[96,330],[226,380]].forEach(function(b){s+='<path d="M'+b[0]+' '+b[1]+' l-11 -7 v14z M'+b[0]+' '+b[1]+' l11 -7 v14z" fill="#B3262E"/><path d="M'+b[0]+' '+b[1]+' l-5 13 M'+b[0]+' '+b[1]+' l5 13" stroke="#B3262E" stroke-width="3"/><circle cx="'+b[0]+'" cy="'+b[1]+'" r="3" fill="#8E1A22"/>';});
+    // 별 + 빛줄기
+    s+='<g class="star"><g opacity=".55">';for(var i=0;i<12;i++){s+='<line x1="160" y1="44" x2="'+(160+Math.cos(i*Math.PI/6)*(i%2?20:34)).toFixed(1)+'" y2="'+(44+Math.sin(i*Math.PI/6)*(i%2?20:34)).toFixed(1)+'" stroke="#FFE9A0" stroke-width="1.5"/>';}
+    s+='</g><path d="M160 18 l8.5 17.5 19.5 2.8 -14 13.6 3.3 19.3 -17.3 -9.1 -17.3 9.1 3.3 -19.3 -14 -13.6 19.5 -2.8z" fill="url(#'+id+'s)" stroke="#FFF6CF" stroke-width="1.2"/></g>';
+    return s+'</svg>';
+  }
+  function garland(W,H,swags){
+    seed=3;var s='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><filter id="gl" x="-3" y="-3" width="7" height="7"><feGaussianBlur stdDeviation="3"/></filter><radialGradient id="gb" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>',seg=W/swags,sag=58;
+    function P(x0,t){var x1=x0+seg;return [x0+(x1-x0)*t,8+2*(1-t)*t*(sag*2)];}
+    for(var k=0;k<swags;k++){var x0=k*seg,d='M'+x0+' 8 Q'+(x0+seg/2)+' '+(8+sag*2)+' '+(x0+seg)+' 8';
+      s+='<path d="'+d+'" stroke="#0C3A28" stroke-width="20" fill="none" stroke-linecap="round"/>';
+      for(var t=0;t<=1;t+=1/110){var p=P(x0,t);for(var j=0;j<4;j++){var a=R()*Math.PI*2,L=9+R()*10;
+        s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+(p[0]+Math.cos(a)*L).toFixed(1)+'" y2="'+(p[1]+Math.sin(a)*L*.7).toFixed(1)+'" stroke="'+['#1E6B47','#2E8F5E','#0F4A31','#3DA06B'][j]+'" stroke-width="2" stroke-linecap="round"/>';}}
+      for(var t=.05;t<1;t+=.075){var p=P(x0,t),c=['#FFE08A','#FF8A7A','#FFF3C4','#9FE3FF'][Math.floor(t*40)%4];
+        s+='<g class="tw" style="animation-delay:-'+(R()*1.5).toFixed(2)+'s"><circle cx="'+p[0].toFixed(1)+'" cy="'+(p[1]+6).toFixed(1)+'" r="7" fill="'+c+'" filter="url(#gl)"/><circle cx="'+p[0].toFixed(1)+'" cy="'+(p[1]+6).toFixed(1)+'" r="2.5" fill="#fff"/></g>';}
+      [.3,.5,.7].forEach(function(t,i){var p=P(x0,t),r=i===1?13:10,c=['#C22B35','#E6C068','#C22B35'][i];
+        s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+(p[1]+18).toFixed(1)+'" stroke="#C9A24A" stroke-width="1.2"/><circle cx="'+p[0].toFixed(1)+'" cy="'+(p[1]+18+r).toFixed(1)+'" r="'+r+'" fill="'+c+'"/><circle cx="'+p[0].toFixed(1)+'" cy="'+(p[1]+18+r).toFixed(1)+'" r="'+r+'" fill="url(#gb)"/>';});
+    }
+    for(var k=0;k<=swags;k++){var x=k*seg;s+='<g transform="translate('+x+' 14)"><path d="M0 0 q-30 -22 -34 0 q4 18 34 0z M0 0 q30 -22 34 0 q-4 18 -34 0z" fill="#B3262E"/><path d="M0 0 l-14 40 8 -4 4 9z M0 0 l14 40 -8 -4 -4 9z" fill="#8E1A22"/><circle r="7" fill="#D0313C"/></g>';}
+    return s+'</svg>';
+  }
+  function bow(c1,c2){return '<svg viewBox="0 0 80 60"><path d="M40 30 q-36 -34 -38 -6 q2 18 38 6z M40 30 q36 -34 38 -6 q-2 18 -38 6z" fill="'+c1+'"/><path d="M40 30 q-26 -20 -28 -4 q8 8 28 4z M40 30 q26 -20 28 -4 q-8 8 -28 4z" fill="'+c2+'" opacity=".5"/><path d="M40 30 l-12 28 8 -3 4 6z M40 30 l12 28 -8 -3 -4 6z" fill="'+c1+'"/><circle cx="40" cy="30" r="8" fill="'+c2+'"/></svg>';}
+  function lightSnow(host){
+    var c=document.createElement('canvas');c.className='x-snow';host.prepend(c);var g=c.getContext('2d'),F=[],vis=true;
+    function size(){c.width=host.clientWidth;c.height=host.clientHeight;}size();addEventListener('resize',size);
+    for(var i=0;i<60;i++)F.push({x:Math.random(),y:Math.random(),r:1.5+Math.random()*3,s:.2+Math.random()*.5,w:Math.random()*6,gold:Math.random()<.35});
+    if(window.IntersectionObserver)new IntersectionObserver(function(e){var w=vis;vis=e[0].isIntersecting;if(vis&&!w)draw();}).observe(host);
+    function draw(){if(!vis)return;g.clearRect(0,0,c.width,c.height);F.forEach(function(f){f.y+=f.s/c.height*2.2;f.w+=.01;if(f.y>1.02){f.y=-.02;f.x=Math.random();}
+      g.beginPath();g.arc((f.x+Math.sin(f.w)*.004)*c.width,f.y*c.height,f.r,0,7);g.fillStyle=f.gold?'rgba(205,155,52,.45)':'rgba(150,170,200,.5)';g.fill();});requestAnimationFrame(draw);}draw();
+  }
+  function go(){
+    document.querySelectorAll('.x-tree,.x-mini').forEach(function(t){t.innerHTML=richTree();});
+    document.querySelectorAll('section:not(.dark):not(.cis)').forEach(function(s){
+      var d=document.createElement('div');d.className='x-garland';d.innerHTML=garland(1920,150,3);s.appendChild(d);lightSnow(s);});
+    document.querySelectorAll('.path').forEach(function(p){var b=document.createElement('div');b.className='x-bow';
+      b.innerHTML=p.classList.contains('gold')?bow('#D9B050','#FFF0B8'):bow('#B3262E','#E24B55');p.appendChild(b);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,0);
+})();

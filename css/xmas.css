@@ -50,7 +50,7 @@
 /* 표지 트리 · 선물 · 눈 언덕 */
 .x-tree{position:absolute;bottom:18px;z-index:2;pointer-events:none;width:300px}
 .x-tree.l{left:3%}.x-tree.r{right:3%}
-.x-tree .star{transform-box:fill-box;transform-origin:center;animation:xglow 2s infinite}
+/* 별은 빛줄기만 반짝임 (그림자 효과 반복은 무거워 뺌) */
 .x-gifts{position:absolute;bottom:6px;z-index:3;width:240px;pointer-events:none}
 .x-gifts.l{left:calc(3% + 190px)}.x-gifts.r{right:calc(3% + 190px)}
 .x-ground{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:2;pointer-events:none}
@@ -83,3 +83,10 @@ section:not(.dark):not(.cis)>.wrap{position:relative;z-index:2}
 .path.gold::before{background:linear-gradient(180deg,#A27A22,#E6C068 45%,#A27A22)}
 .x-bow{position:absolute;top:-26px;right:30px;width:76px;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 @media (max-width:760px){.x-garland{height:70px}.x-bow{width:56px;top:-20px;right:18px}}
+
+/* 반짝이는 전구는 따로 겹친 층에 그려, 깜빡일 때 나무·솔잎 전체를 다시 그리지 않게 */
+.x-tree,.x-mini,.x-garland{isolation:isolate}
+.x-tree>svg,.x-mini>svg{display:block;width:100%;height:auto}
+.x-tree>svg.x-lay,.x-mini>svg.x-lay,.x-garland>svg.x-lay{position:absolute;left:0;top:0;width:100%;height:100%}
+/* 첫 화면 연출 중에는 장식 움직임 잠시 멈춤 */
+.x-hold .tw,.x-hold .x-orn,.x-hold .x-spark{animation-play-state:paused!important}

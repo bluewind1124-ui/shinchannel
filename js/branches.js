@@ -66,7 +66,7 @@ window.BRANCHES = [
       { tag: 'VISION', t: '당신이 꿈꾸는 행복한 미래', d: '고객, 설계사, 가족까지 모두의 내일을 함께 만듭니다', img: 'img/bucheon/g05.jpg' },
       { tag: 'GREEN LOUNGE', t: '잠시 쉬어 가는 창가', d: '초록이 가득한 그린 라운지', img: 'img/bucheon/g06.jpg' },
       { tag: 'CONSULTING', t: '고객과 마주 앉는 상담 공간', d: '고객접견실, 고객을 자신 있게 지사로 초대하세요', img: 'img/bucheon/g07.jpg' },
-      { tag: 'LOUNGE', t: '1:1 맞춤 무료상담', d: '보험금 청구 상담 · 다이렉트 자동차보험 비교견적', img: 'img/bucheon/g08.jpg' },
+      { tag: 'LOUNGE', t: '책과 차가 있는 라운지', d: '자료를 보며 상담을 준비하고 동료와 이야기 나누는 공간', img: 'img/bucheon/g08.jpg' },
       { tag: 'MEETING ROOM', t: '팀 미팅과 동료 상담', d: '머리를 맞대고 함께 고민하는 미팅룸', img: 'img/bucheon/g09.jpg' },
       { tag: 'TOGETHER', t: '이름을 불러 주는 동료들', d: '차 한 잔 나누며 서로를 응원하는 자리', img: 'img/bucheon/g10.jpg' },
       { tag: 'EDUCATION', t: '상품 · 실무 교육 전용 공간', d: '처음 시작하는 분도 기초부터 배웁니다', img: 'img/bucheon/g11.jpg' },
@@ -161,14 +161,14 @@ window.BRANCHES = [
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.84902, lng: 127.74763,
     tagline: '우리는 KIF의 전사입니다',
-    intro: '한국보험금융 신채널 춘천지사는 보험의 본질과 기본으로 돌아가, 모든 영업의 중심에 고객의 이익과 신뢰를 둡니다. 철저한 보장분석으로 맞춤형 컨설팅을 실천하고, AI 분석시스템과 체계적인 교육으로 누구나 쉽게 배우고 실천하는 보험영업을 만듭니다. 생명보험·손해보험 보장 점검 지원 센터를 함께 운영합니다.',
+    intro: '한국보험금융 신채널 춘천지사는 보험의 본질과 기본으로 돌아가, 모든 영업의 중심에 고객의 이익과 신뢰를 둡니다. 철저한 보장분석으로 맞춤형 컨설팅을 실천하고, AI 분석시스템과 체계적인 교육으로 누구나 쉽게 배우고 실천하는 보험영업을 만듭니다. FC가 고객 상담을 준비할 수 있도록 보장분석 교육과 지원을 함께합니다.',
     philosophy: '보험의 본질과 확고한 기준이라는 강력한 무기로 거대한 시장을 돌파합니다',
     video: 'img/chuncheon/tour.mp4',
     poster: 'img/chuncheon/poster.jpg',
     hero: 'img/chuncheon/hero.jpg',   // 첫 화면 배경
     spaces: [
       { tag: 'WELCOME', t: '한국보험금융 신채널 춘천지사', d: '춘천지사에 오신 것을 환영합니다', img: 'img/chuncheon/g01.jpg' },
-      { tag: 'CONSULTING', t: '생명보험 · 손해보험 보장 점검 지원 센터', d: '무료 보장 점검 · 맞춤형 보장 상담', img: 'img/chuncheon/g02.jpg' },
+      { tag: 'SUPPORT', t: '지사가 함께 준비하는 영업 지원', d: '지사 홍보 공간과 보장분석 교육으로 FC의 고객 상담 준비를 돕습니다', img: 'img/chuncheon/g02.jpg' },
       { tag: 'WORKSPACE', t: '넓고 밝은 업무 공간', d: '창가를 따라 이어지는 개인 업무석', img: 'img/chuncheon/g03.jpg' },
       { tag: 'OPEN OFFICE', t: '함께 일하는 오픈 오피스', d: '파티션 데스크와 개인 PC가 갖춰진 사무실', img: 'img/chuncheon/g04.jpg' },
       { tag: 'EDUCATION', t: '체계적인 교육으로 높이는 전문성', d: '프로젝터와 스크린을 갖춘 사무실', img: 'img/chuncheon/g05.jpg' },
@@ -232,7 +232,7 @@ window.BRANCHES = [
       { tag: 'REFRESH', t: '석촌호수뷰 직원 휴게실', d: '일만큼 휴식도 중요하니까', img: 'img/jamsil/g09.jpg' },
       { tag: 'LOUNGE', t: '잠깐 쉬어 가는 테이블', d: '차 한 잔, 간식 한 입의 여유', img: 'img/jamsil/g10.jpg' },
       { tag: 'VIEW', t: '업무 공간이 힐링이 되는 곳', d: '창밖으로 펼쳐지는 석촌호수', img: 'img/jamsil/g11.jpg' },
-      { tag: 'PARTY', t: 'VIP 고객 · 후보자 초대 와인 파티', d: '결국 설계사들을 위한 자리', img: 'img/jamsil/g12.jpg' },
+      { tag: 'PARTY', t: '고객 · 후보자와 함께하는 와인 네트워킹', d: 'FC가 고객 · 후보자와 편하게 이야기 나누는 지사 모임', img: 'img/jamsil/g12.jpg' },
       { tag: 'REWARD', t: '열심히 일하고, 보상도 확실히', d: '잠실지사 분기별 행사', img: 'img/jamsil/g13.jpg' }
     ],
     closing: { t: '이제, 당신의 차례입니다', d: '당신의 내일을, 잠실에서', img: 'img/jamsil/g14.jpg' }
@@ -306,7 +306,7 @@ window.BRANCHES = [
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.56119, lng: 126.98823,
     tagline: '‘같이’ 성장하며, 더 큰 ‘가치’를 만들어 갑니다',
-    intro: '더리치파트너스는 서로의 경험을 나누고, 함께 배우며, 동료의 성공을 응원하는 지사입니다. 2·4·5호선이 지나는 서울 도심 한가운데에서 고객 방문품과 월 2회 택배 지원, 테마별 심화교육으로 현장을 돕고, 일할 때는 열정적으로, 함께할 때는 즐겁게 출근이 기다려지는 일터를 만들어 갑니다.',
+    intro: '더리치파트너스는 서로의 경험을 나누고, 함께 배우며, 동료의 성공을 응원하는 지사입니다. 2·4·5호선이 지나는 서울 도심 한가운데에서 고객과 함께하는 만남을 지사가 함께 준비하고, 테마별 심화교육으로 현장을 돕고, 일할 때는 열정적으로, 함께할 때는 즐겁게 출근이 기다려지는 일터를 만들어 갑니다.',
     philosophy: '같이 성장하고, 기꺼이 공유하며, 함께 성공하는 가치 있는 삶',
     video: 'img/therich/tour.mp4',
     poster: 'img/therich/poster.jpg',

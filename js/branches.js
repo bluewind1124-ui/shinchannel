@@ -232,7 +232,7 @@ window.BRANCHES = [
       { tag: 'REFRESH', t: '석촌호수뷰 직원 휴게실', d: '일만큼 휴식도 중요하니까', img: 'img/jamsil/g09.jpg' },
       { tag: 'LOUNGE', t: '잠깐 쉬어 가는 테이블', d: '차 한 잔, 간식 한 입의 여유', img: 'img/jamsil/g10.jpg' },
       { tag: 'VIEW', t: '업무 공간이 힐링이 되는 곳', d: '창밖으로 펼쳐지는 석촌호수', img: 'img/jamsil/g11.jpg' },
-      { tag: 'PARTY', t: '고객 · 후보자와 함께하는 와인 네트워킹', d: 'FC가 고객 · 후보자와 편하게 이야기 나누는 지사 모임', img: 'img/jamsil/g12.jpg' },
+      { tag: 'PARTY', t: '지사원, 후보자와 함께하는 티 타임', d: '지사원과 후보자가 편하게 이야기 나누는 지사 모임', img: 'img/jamsil/g12.jpg' },
       { tag: 'REWARD', t: '열심히 일하고, 보상도 확실히', d: '잠실지사 분기별 행사', img: 'img/jamsil/g13.jpg' }
     ],
     closing: { t: '이제, 당신의 차례입니다', d: '당신의 내일을, 잠실에서', img: 'img/jamsil/g14.jpg' }

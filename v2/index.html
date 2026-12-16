@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>/* 최신 확인: 올린 뒤 브라우저가 옛 화면을 보여 주면 스스로 최신으로 다시 엽니다 */(function(){var B="20261210184428",p=location.protocol;if(p!=="http:"&&p!=="https:")return;var R=(/\/(v2|r2)\//.test(location.pathname)?"../":"")+"build.txt";function chk(){if(!window.fetch)return;fetch(R+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!/^\d{14}$/.test(t)||t<=B)return;var q=new URLSearchParams(location.search);if(q.get("b")===t)return;q.set("b",t);location.replace(location.pathname+"?"+q.toString()+location.hash);}).catch(function(){});}chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();</script>
+<script>/* 최신 확인: 올린 뒤 브라우저가 옛 화면을 보여 주면 스스로 최신으로 다시 엽니다 */(function(){var B="20261216150449",p=location.protocol;if(p!=="http:"&&p!=="https:")return;var R=(/\/(v2|r2)\//.test(location.pathname)?"../":"")+"build.txt";function chk(){if(!window.fetch)return;fetch(R+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!/^\d{14}$/.test(t)||t<=B)return;var q=new URLSearchParams(location.search);if(q.get("b")===t)return;q.set("b",t);location.replace(location.pathname+"?"+q.toString()+location.hash);}).catch(function(){});}chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한국보험금융 신채널</title>
 <meta name="description" content="2002년부터 이어 온 한국보험금융, 그 위에서 2025년 출발한 신채널. 회사 소개, 신채널의 이념과 특징, 영업 시스템, Career Path, 지사 소개, 모집 안내.">
@@ -1261,6 +1261,20 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);padding:56px 0 40px;f
 .ai-tag{position:absolute;z-index:4;top:8px;right:8px;padding:3px 8px;border-radius:4px;background:#E6CF97;color:#0F2340;font-weight:700!important;box-shadow:0 1px 3px rgba(0,0,0,.25);font:500 11px/1.4 'IBM Plex Sans KR',sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none}
 .hero-imgs>.ai-tag,.apply>.ai-tag{top:auto;bottom:12px;right:12px}
 .nt-vis .ai-cap{position:absolute;left:10px;bottom:10px;font-size:12px;color:#fff;background:rgba(10,24,48,.6);padding:2px 8px;border-radius:4px}
+/* 2027 신규 DB 공급 */
+.dbn{margin-top:28px;background:#fff;color:#18202E;border:1px solid #E1E6ED;border-top:6px solid #CD9B34;border-radius:12px;padding:26px 28px}
+.dbn .dbn-hd{display:flex;gap:18px;align-items:center}
+.dbn .dbn-yr{flex:none;background:#0F2340;color:#CD9B34;font:800 22px/1 'Gothic A1',sans-serif;padding:12px 14px;border-radius:8px}
+.dbn .dbn-hd h3{margin:0;color:#0F2340;font:800 clamp(20px,2.2vw,26px)/1.3 'Gothic A1',sans-serif}
+.dbn .dbn-hd p{margin:4px 0 0;color:#3D4757;font-size:15px;line-height:1.6}
+.dbn .dbn-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dbn .dbn-list li{background:#F3F5F8;border-radius:8px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0}
+.dbn .dbn-list svg{width:52px;height:52px;margin-bottom:4px}
+.dbn .dbn-list i{font-style:normal;color:#7C5916;font-weight:700;font-size:14px}
+.dbn .dbn-list b{color:#0F2340;font-size:18px;font-weight:800}
+.dbn .dbn-list span{color:#3D4757;font-size:14px}
+.dbn .dbn-note{margin:14px 0 0;font-size:13px;color:#667185}
+@media (max-width:760px){.dbn{padding:22px 18px}.dbn .dbn-list{grid-template-columns:1fr}}
 </style>
 <script>/* 발표 모드(?deck=1)면 장표가 만들어지기 전까지 홈페이지 화면을 가림 */(function(){var q=location.search;if(/[?&]deck=1(&|$)/.test(q)||(window.SC_DECK===1&&!/[?&]deck=0(&|$)/.test(q))){document.documentElement.classList.add("deck");var s=document.createElement("style");s.textContent="html.deck:not(.rv-built) body>*:not(.intro):not(script){visibility:hidden}";document.head.appendChild(s);}})();</script>
 </head>
@@ -1770,9 +1784,9 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);padding:56px 0 40px;f
   <rect x="14" y="14" width="116" height="206" rx="16" fill="#0F2340"/>
   <rect x="52" y="22" width="40" height="5" rx="2.5" fill="#2E4A72"/>
   <g font-family="IBM Plex Sans KR" font-size="11.5" font-weight="700">
-    <rect x="26" y="44" width="92" height="44" rx="8" fill="#fff"/><circle cx="40" cy="66" r="6" fill="#CD9B34"/><text x="52" y="70" fill="#0F2340">MILIPASS</text>
-    <rect x="26" y="98" width="92" height="44" rx="8" fill="#fff"/><circle cx="40" cy="120" r="6" fill="#7C91B0"/><text x="52" y="124" fill="#0F2340">LUVMOM</text>
-    <rect x="26" y="152" width="92" height="44" rx="8" fill="#fff"/><circle cx="40" cy="174" r="6" fill="#1E6B4F"/><text x="52" y="178" fill="#0F2340">아파트아이</text>
+    <rect x="26" y="44" width="92" height="44" rx="8" fill="#fff"/><circle cx="40" cy="66" r="6" fill="#CD9B34"/><text x="52" y="70" fill="#0F2340">아파트아이</text>
+    <rect x="26" y="98" width="92" height="44" rx="8" fill="#fff"/><circle cx="40" cy="120" r="6" fill="#7C91B0"/><text x="52" y="124" fill="#0F2340">보장점검</text>
+    <rect x="26" y="152" width="92" height="44" rx="8" fill="#fff"/><circle cx="40" cy="174" r="6" fill="#1E6B4F"/><text x="52" y="178" fill="#0F2340">2027 신규</text>
   </g>
   <g fill="none" stroke="#E1E6ED" stroke-width="2" stroke-dasharray="3 5">
     <path id="dbp1" d="M118 66 C170 66 180 110 214 112"/><path id="dbp2" d="M118 120 C160 120 180 120 214 120"/><path id="dbp3" d="M118 174 C170 174 180 130 214 128"/>
@@ -1792,16 +1806,19 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);padding:56px 0 40px;f
           <figure class="ph" data-rv="wipe" style="aspect-ratio:16/7;margin-top:28px"><img data-ai="1" src="img/home-visit.jpg" alt="가족 고객의 집을 찾아가 태블릿으로 보장을 설명하는 FC" loading="lazy" style="object-position:center 40%"><figcaption>DB로 만난 가족 고객, 집에서 편하게 하는 첫 상담 (연출 이미지)</figcaption></figure>
           <div class="gauge" data-rv="up"><b>최대 50%</b><div class="bar"><i></i></div><span>회사 지원 (공급회사에 따라 차이)</span></div>
           <div class="two" style="align-items:start">
-            <div class="db-grid" style="grid-template-columns:1fr;margin-top:0">
-              <div class="db" style="--c:#2F4F7A" data-rv="up"><span class="bd">유료 DB · 최대 50%</span><h4>MILIPASS<small>밀리패스</small></h4><p>장병 · 군무원 · 가족 인증 플랫폼, 약 110만 명 이용</p><p class="use">군인 가족 특성에 맞춘 가족 보장 상담</p></div>
-              <div class="db" style="--c:#2E4A72" data-rv="up"><span class="bd">유료 DB · 최대 50%</span><h4>아파트아이</h4><p>관리비 조회 · 납부 플랫폼, 1,200만 세대</p><p class="use">가족 · 주거 보장 상담</p></div>
-            </div>
-            <div class="db-grid" style="grid-template-columns:1fr;margin-top:0">
-              <div class="db" style="--c:#CD9B34" data-rv="up" data-d="1"><span class="bd">유료 DB · 최대 50%</span><h4>LUVMOM<small>럽맘</small></h4><p>임신 · 출산 · 육아 생애주기 앱</p><p class="use">출산 · 자녀 성장 시기의 자녀 · 가족 보장 상담</p></div>
-              <div class="db" style="--c:#7C5916" data-rv="up" data-d="1"><span class="bd low">저가 DB · 일부 지원</span><h4>보장점검 DB</h4><p>가입내역 확인 → 중복 · 부족 보장 점검 → 필요 보장 상담</p><p class="use">보장 점검 상담으로 연결</p></div>
-            </div>
+            <div class="db" style="--c:#2E4A72" data-rv="up"><span class="bd">유료 DB · 최대 50%</span><h4>아파트아이</h4><p>관리비 조회 · 납부 플랫폼, 1,200만 세대</p><p class="use">가족 · 주거 보장 상담</p></div>
+            <div class="db" style="--c:#7C5916" data-rv="up" data-d="1"><span class="bd low">저가 DB · 일부 지원</span><h4>보장점검 DB</h4><p>가입내역 확인 → 중복 · 부족 보장 점검 → 필요 보장 상담</p><p class="use">보장 점검 상담으로 연결</p></div>
           </div>
-          <p class="src">플랫폼 규모는 공식 서비스 자료 기준이며 제공 DB 수량이나 계약 성과를 뜻하지 않습니다. 출처: 밀리패스 · 삼성전자 뉴스룸(2026.01), 아파트아이 · 럽맘 공식 사이트. <span class="chk">공개 범위 확인</span></p>
+          <div class="dbn" data-rv="up" id="db2027">
+      <div class="dbn-hd"><span class="dbn-yr">2027</span><div><h3>2027년 신규 DB 공급</h3><p>2027년부터 새로운 DB 3종을 추가로 공급할 예정입니다.</p></div></div>
+      <ol class="dbn-list">
+        <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0F2340"/><g fill="none" stroke="#CD9B34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="27" rx="3"/><path d="M18.5 17h11M18.5 22h7"/><path d="M19 29.5l3.5 3.5 7-7"/></g></svg><i>1)</i><b>2차 퍼미션 DB</b><span>상담 동의 절차를 거친 DB</span></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0F2340"/><g fill="none" stroke="#CD9B34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="15" r="4.5"/><path d="M13 37v-8a8 8 0 0 1 16 0v8"/><path d="M33 22v15M33 22c0-3.4 4.6-3.4 4.6 0"/></g></svg><i>2)</i><b>실버 DB</b><span>시니어 고객층 DB</span></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0F2340"/><g fill="none" stroke="#CD9B34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="24" r="9.5"/><path d="M15.5 20l2.2 8 2.3-6 2.3 6 2.2-8M14.5 24h11"/><path d="M36 13v19M31.5 27.5l4.5 4.5 4.5-4.5"/></g></svg><i>3)</i><b>저가형 DB 공급</b><span>비용 부담을 낮춘 DB</span></li>
+      </ol>
+      <p class="dbn-note">공급 시기와 비용 지원 조건은 사내 기준에 따라 별도로 안내합니다.</p>
+    </div>
+          <p class="src">플랫폼 규모는 공식 서비스 자료 기준이며 제공 DB 수량이나 계약 성과를 뜻하지 않습니다. 출처: 아파트아이 공식 사이트. <span class="chk">공개 범위 확인</span></p>
         </div>
         <!-- 07 세미나 -->
         <div class="blk" id="s-seminar">
@@ -2341,7 +2358,7 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);padding:56px 0 40px;f
           <p>지원 제도와 혜택은 회사 규정에 따르며 변경될 수 있습니다. 제시된 내용은 소득을 보장하지 않습니다. 「AI 가상 인물」 표시가 있는 사진은 AI로 만든 연출 이미지로, 실제 인물이나 실제 있었던 일이 아닙니다. 세미나 사진과 지사 소개의 사무실 사진은 실제 사진입니다.</p>
         </div>
         <p style="margin-top:20px;font-size:12px">COPYRIGHT © 2016~ Korea Insurance &amp; Finance. ALL RIGHTS RESERVED.</p>
-        <p class="ver" style="margin-top:6px;font-size:12px;color:var(--gold-l)">신채널 홈페이지 2탄 · 초안 v4.2 (2026.12.10)</p>
+        <p class="ver" style="margin-top:6px;font-size:12px;color:var(--gold-l)">신채널 홈페이지 2탄 · 초안 v4.3 (2026.12.16)</p>
       </div>
     </div>
   </div>
@@ -2545,12 +2562,12 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);padding:56px 0 40px;f
 })();
 
 </script>
-<script src="../js/sound.js?b=20261210184428"></script>
-<script src="../js/branches.js?b=20261210184428"></script>
-<script src="../js/korea-map.js?b=20261210184428"></script>
-<script src="../js/kmap.js?b=20261210184428"></script>
-<script src="../js/reveal-lib.js?b=20261210184428"></script>
-<script src="../js/present.js?b=20261210184428"></script>
+<script src="../js/sound.js?b=20261216150449"></script>
+<script src="../js/branches.js?b=20261216150449"></script>
+<script src="../js/korea-map.js?b=20261216150449"></script>
+<script src="../js/kmap.js?b=20261216150449"></script>
+<script src="../js/reveal-lib.js?b=20261216150449"></script>
+<script src="../js/present.js?b=20261216150449"></script>
 <script>
 /* 지사 소개: 지도 2개 + 지사 카드 */
 (function(){

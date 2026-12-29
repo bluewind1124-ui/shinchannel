@@ -4,7 +4,7 @@
 window.KMAP = (function(){
   var METRO = {lng0:126.62, lng1:127.22, lat0:37.31, lat1:37.82}; /* 2026.12.29 인천 부평 · 파주 지사가 들어오게 넓힘 */
   /* 수도권 확대 지도에서 이름표가 겹치지 않게 놓을 방향 */
-  var LBL = {acemullae:'l', epercul:'bl', jamsil:'t', songpa:'b', heritage:'l', thedream:'t', therich:'l', bucheon:'b', ilsan:'r', uijeongbu:'r', bundang:'r', guri:'b', hanbuk:'t', sudo:'l', namdaemun:'t', bukbuk:'l', gwanghwamun:'r', seoul:'b', gyeongin:'b', bupyeong:'r', happyplus:'t', uijeongbu2:'t', olive:'t'};
+  var LBL = {acemullae:'l', epercul:'bl', jamsil:'t', songpa:'b', heritage:'l', thedream:'t', therich:'l', bucheon:'b', ilsan:'r', uijeongbu:'r', bundang:'r', guri:'b', hanbuk:'t', sudo:'l', namdaemun:'t', bukbu:'l', gwanghwamun:'r', seoul:'b', gyeongin:'b', bupyeong:'r', happyplus:'t', uijeongbu2:'t', olive:'t'};
   /* 본사: 서울 용산구 한강대로 257, 14층(갈월동, 청룡빌딩) */
   var HQ = {name:'본사', addr:'서울 용산구 한강대로 257, 14층(갈월동, 청룡빌딩)', lat:37.5442, lng:126.9724,
             map:'https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EA%B0%95%EB%8C%80%EB%A1%9C%20257'};

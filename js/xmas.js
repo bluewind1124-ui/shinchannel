@@ -1,4 +1,4 @@
-/* 신채널 CIS 크리스마스판 장식 (그림 파일 없이 코드로 그림) */
+/* 본사 직영 CIS 크리스마스판 장식 (그림 파일 없이 코드로 그림) */
 /* 빛 번짐: 흐림(blur) 효과는 매번 다시 계산해 버벅이므로, 가벼운 색 번짐(그라데이션)으로 그림 */
 function xGlow(id,c){return '<radialGradient id="'+id+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".95"/><stop offset=".45" stop-color="'+c+'" stop-opacity=".45"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>';}
 /* 첫 화면 연출(눈보라)이 끝날 때까지 장식 움직임을 잠시 멈춰 연출이 매끄럽게 */
@@ -68,7 +68,7 @@ function xHold(){return !!document.getElementById('intro');}
     var ap = document.querySelector('.apply');
     if (ap) {
       ap.insertAdjacentHTML('afterbegin', '<div class="x-wreath">' + wreath() + '</div>');
-      var lead = ap.querySelector('.ct-hq'); if (lead) lead.insertAdjacentHTML('afterend', '<div class="x-thanks"><b>Season\'s Greetings</b><span>한 해 동안 고객 곁을 지켜 온 FC님, 수고 많으셨습니다. 새해의 길을 신채널이 함께 밝히겠습니다.</span></div>');
+      var lead = ap.querySelector('.ct-hq'); if (lead) lead.insertAdjacentHTML('afterend', '<div class="x-thanks"><b>Season\'s Greetings</b><span>한 해 동안 고객 곁을 지켜 온 FC님, 수고 많으셨습니다. 새해의 길을 본사 직영이 함께 밝히겠습니다.</span></div>');
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();

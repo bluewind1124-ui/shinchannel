@@ -2,9 +2,9 @@
    필요: js/korea-map.js, js/branches.js
    KMAP.draw(상자, 'all' | 'metro', 지사목록, {link, onHover}) */
 window.KMAP = (function(){
-  var METRO = {lng0:126.70, lng1:127.22, lat0:37.43, lat1:37.80};
+  var METRO = {lng0:126.70, lng1:127.22, lat0:37.31, lat1:37.80};
   /* 수도권 확대 지도에서 이름표가 겹치지 않게 놓을 방향 */
-  var LBL = {acemullae:'l', epercul:'bl', jamsil:'t', songpa:'b', heritage:'l', thedream:'t', therich:'l', bucheon:'b', ilsan:'r', uijeongbu:'r'};
+  var LBL = {acemullae:'l', epercul:'bl', jamsil:'t', songpa:'b', heritage:'l', thedream:'t', therich:'l', bucheon:'b', ilsan:'r', uijeongbu:'r', bundang:'r', guri:'b', hanbuk:'t'};
   /* 본사: 서울 용산구 한강대로 257, 14층(갈월동, 청룡빌딩) */
   var HQ = {name:'본사', addr:'서울 용산구 한강대로 257, 14층(갈월동, 청룡빌딩)', lat:37.5442, lng:126.9724,
             map:'https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EA%B0%95%EB%8C%80%EB%A1%9C%20257'};
@@ -18,6 +18,7 @@ window.KMAP = (function(){
       +'.kpin.hqp.lab span{opacity:1;background:#0F2340;color:#fff;border-color:#0F2340;font-weight:800}'
       +'.kpin.hqp.d-b span{top:16px}.kpin i::after{pointer-events:none}'
       +'.kpin.hqp:not(.lab) i{left:-7px;top:-7px;width:14px;height:14px;border-width:2px}.kpin.hqp:not(.lab) i::before{left:2px;top:2px;width:6px;height:6px}';
+    st.textContent+='.kpin.kp-new i{background:#fff!important;border:3px solid #CD9B34!important;box-sizing:border-box}@media (prefers-reduced-motion:reduce){.kmap .pv{opacity:1!important}}';
     document.head.appendChild(st);
   }
   var esc = function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -48,8 +49,8 @@ window.KMAP = (function(){
       var m = inMetro(b); if(mode==='metro'&&!m) return;
       var q = XY(b.lat,b.lng), x=(q[0]-vb[0])/vb[2]*100, y=(q[1]-vb[1])/vb[3]*100;
       var a = document.createElement('a');
-      a.className = 'kpin'+(mode==='metro'||!m?' lab':'')+' d-'+(mode==='metro'?(LBL[b.id]||'r'):'r');
-      a.href = (opt.link||link)(b); a.dataset.id = b.id; a.title = b.name+(b.addr?' · '+b.addr:'');
+      a.className = 'kpin'+(b.status?' kp-new':'')+(mode==='metro'||!m?' lab':'')+' d-'+(mode==='metro'?(LBL[b.id]||'r'):'r');
+      a.href = (opt.link||link)(b); a.dataset.id = b.id; a.title = b.name+(b.status?' ('+b.status+')':'')+(b.addr?' · '+b.addr:'');
       a.style.left = x+'%'; a.style.top = y+'%'; a.style.animationDelay = (0.4+i*0.08)+'s';
       a.innerHTML = '<i></i><span>'+esc(short(b.name))+'</span>';
       if(opt.onHover){a.addEventListener('mouseenter',function(){opt.onHover(b.id,true)});a.addEventListener('mouseleave',function(){opt.onHover(b.id,false)});}

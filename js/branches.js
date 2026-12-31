@@ -367,8 +367,4 @@ window.BRANCHES = [
   ,{ no: 26, id: 'uijeongbu2', name: '의정부지사',    area: '경기 의정부시', addr: '', ceo: '전*화', tel: ''    , email: '', lat: 37.7560, lng: 127.0750 }
   ,{ no: 27, id: 'olive',     name: '올리브지사',     area: '경기 파주시',   addr: '', ceo: '박*표', tel: ''    , email: '', lat: 37.7600, lng: 126.7800 }
   ,{ no: 28, id: 'pocheon',   name: '포천지사',       area: '경기 포천시',   addr: '', ceo: '오*전', tel: ''    , email: '', lat: 37.8949, lng: 127.2003 }
-  /* 2026.12.31 추가 스마트사업단 3곳: 주소·전화번호 같음. 지도 위치는 동교동 기준 대략 표시 */
-  ,{ no: 29, id: 'smart-jungdong', name: '스마트 중동지사', addr: '서울시 마포구 동교동 203-7 유남빌딩 201호', ceo: '김*훈', tel: '02-6956-6272', email: '', lat: 37.5575, lng: 126.9200 }
-  ,{ no: 30, id: 'smart-global', name: '스마트 글로벌 지사', addr: '서울시 마포구 동교동 203-7 유남빌딩 201호', ceo: '임*석', tel: '02-6956-6272', email: '', lat: 37.5575, lng: 126.9200 }
-  ,{ no: 31, id: 'smart-seungri', name: '스마트 승리 지사', addr: '서울시 마포구 동교동 203-7 유남빌딩 201호', ceo: '정*', tel: '02-6956-6272', email: '', lat: 37.5575, lng: 126.9200 }
 ];

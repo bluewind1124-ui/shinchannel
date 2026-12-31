@@ -4,11 +4,11 @@
 window.KMAP = (function(){
   var METRO = {lng0:126.62, lng1:127.22, lat0:37.31, lat1:37.82}; /* 2026.12.29 인천 부평 · 파주 지사가 들어오게 넓힘 */
   /* 수도권 확대 지도에서 이름표가 겹치지 않게 놓을 방향 */
-  var LBL = {acemullae:'l', epercul:'bl', jamsil:'t', songpa:'b', heritage:'l', thedream:'t', therich:'l', bucheon:'b', ilsan:'r', uijeongbu:'r', bundang:'r', guri:'b', hanbuk:'t', sudo:'bl', namdaemun:'t', bukbu:'bl', gwanghwamun:'r', seoul:'b', gyeongin:'b', bupyeong:'r', happyplus:'t', uijeongbu2:'t', olive:'t', 'smart-jungdong':'l', 'smart-global':'l', 'smart-seungri':'l'};
+  var LBL = {acemullae:'l', epercul:'bl', jamsil:'t', songpa:'b', heritage:'l', thedream:'t', therich:'l', bucheon:'b', ilsan:'r', uijeongbu:'r', bundang:'r', guri:'b', hanbuk:'t', sudo:'bl', namdaemun:'t', bukbu:'bl', gwanghwamun:'r', seoul:'b', gyeongin:'b', bupyeong:'r', happyplus:'t', uijeongbu2:'t', olive:'t'};
   /* 같은 주소라 점이 겹치는 지사: 이름표를 위로 한 칸씩 쌓음 (px) */
-  var UP = {'smart-jungdong':50, 'smart-global':25};
+  var UP = {};
   /* 핸드폰처럼 좁은 화면에서는 이름표 하나로 묶음 (빈 글자는 숨김) */
-  var NARROW = {'smart-jungdong':'', 'smart-global':'스마트 3곳', 'smart-seungri':''};
+  var NARROW = {};
   var narrow = window.matchMedia && matchMedia('(max-width:640px)').matches;
   /* 본사: 서울 용산구 한강대로 257, 14층(갈월동, 청룡빌딩) */
   var HQ = {name:'본사', addr:'서울 용산구 한강대로 257, 14층(갈월동, 청룡빌딩)', lat:37.5442, lng:126.9724,

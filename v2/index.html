@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>/* 최신 확인: 올린 뒤 브라우저가 옛 화면을 보여 주면 스스로 최신으로 다시 엽니다 */(function(){var B="20261231151108",p=location.protocol;if(p!=="http:"&&p!=="https:")return;var R=(/\/(v2|r2)\//.test(location.pathname)?"../":"")+"build.txt";function chk(){if(!window.fetch)return;fetch(R+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!/^\d{14}$/.test(t)||t<=B)return;var q=new URLSearchParams(location.search);if(q.get("b")===t)return;q.set("b",t);location.replace(location.pathname+"?"+q.toString()+location.hash);}).catch(function(){});}chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();</script>
+<script>/* 최신 확인: 올린 뒤 브라우저가 옛 화면을 보여 주면 스스로 최신으로 다시 엽니다 */(function(){var B="20261231161132",p=location.protocol;if(p!=="http:"&&p!=="https:")return;var R=(/\/(v2|r2)\//.test(location.pathname)?"../":"")+"build.txt";function chk(){if(!window.fetch)return;fetch(R+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!/^\d{14}$/.test(t)||t<=B)return;var q=new URLSearchParams(location.search);if(q.get("b")===t)return;q.set("b",t);location.replace(location.pathname+"?"+q.toString()+location.hash);}).catch(function(){});}chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한국보험금융 본사 직영</title>
 <meta name="description" content="2002년부터 이어 온 한국보험금융, 그 위에서 2025년 출발한 본사 직영. 회사 소개, 본사 직영의 이념과 특징, 영업 시스템, Career Path, 지사 소개, 모집 안내.">
@@ -833,9 +833,15 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.6);padding:56px 0 40px;f
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ── 반응형 ── */
-@media (max-width:1100px){
+@media (max-width:1340px){
   .gnb>li>a{padding:8px 8px;font-size:14px}
+}
+@media (max-width:1240px){
   .hd .btn{display:none}
+}
+@media (min-width:961px) and (max-width:1110px){
+  .gnb>li>a{padding:8px 5px;font-size:13.5px}
+  .logo span{display:none}
 }
 @media (max-width:960px){
   .blk-hd{grid-template-columns:1fr;gap:24px}.ill{max-width:360px}
@@ -1313,6 +1319,7 @@ p,li,dd,figcaption,td{text-wrap:pretty}
       <li><a href="#path">Career Path</a>
         <ul class="sub"><li><a href="#road-mgr">관리자의 길 (Career Path)</a></li><li><a href="#income">수입 구조</a></li><li><a href="#exec">FC의 길 (마케팅 임원)</a></li></ul></li>
       <li><a href="#news">뉴스</a></li>
+      <li><a href="../ads.html">브랜드 광고</a></li>
       <li><a href="#branches">지사 소개</a></li>
       <li><a href="#recruit">모집 안내</a></li>
       <li><a href="#apply">지원·문의</a></li>
@@ -2383,7 +2390,7 @@ p,li,dd,figcaption,td{text-wrap:pretty}
           <p>지원 제도와 혜택은 회사 규정에 따르며 변경될 수 있습니다. 제시된 내용은 소득을 보장하지 않습니다. 「AI 가상 인물 · 연출」 표시가 있는 사진은 AI로 만든 연출 이미지로, 실제 인물이나 실제 있었던 일이 아닙니다. 「AI로 연출한 이미지」는 AI로 만든 장면이며 실제로 촬영한 사진이 아닙니다. 세미나 사진과 지사 소개의 사무실 사진은 실제 사진입니다.</p>
         </div>
         <p style="margin-top:20px;font-size:12px">COPYRIGHT © 2016~ Korea Insurance &amp; Finance. ALL RIGHTS RESERVED.</p>
-        <p class="ver" style="margin-top:6px;font-size:12px;color:var(--gold-l)">본사 직영 홈페이지 · 확정판 v6.4 (2026.12.31)</p>
+        <p class="ver" style="margin-top:6px;font-size:12px;color:var(--gold-l)">본사 직영 홈페이지 · 확정판 v6.5 (2026.12.31)</p>
       </div>
     </div>
   </div>
@@ -2422,7 +2429,7 @@ p,li,dd,figcaption,td{text-wrap:pretty}
   if(fine&&!reduce)$$('.mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
 
   /* 머리 메뉴: 내리면 숨고 올리면 나타남 · 진행 막대 · 현재 메뉴 */
-  var hd=$('#hd'),pg=$('#progress'),fab=$('#fab'),lastY=0,gl=$$('.gnb>li>a'),sl=$$('#sysNav a');
+  var hd=$('#hd'),pg=$('#progress'),fab=$('#fab'),lastY=0,gl=$$('.gnb>li>a[href^="#"]'),sl=$$('#sysNav a');
   function onScroll(){var y=scrollY,h=document.documentElement;pg.style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';
     hd.classList.toggle('solid',y>40);hd.classList.toggle('hide',y>600&&y>lastY&&!document.body.classList.contains('mopen'));lastY=y;
     fab.classList.toggle('show',y>innerHeight*.8);
@@ -2587,12 +2594,12 @@ p,li,dd,figcaption,td{text-wrap:pretty}
 })();
 
 </script>
-<script src="../js/sound.js?b=20261231151108"></script>
-<script src="../js/branches.js?b=20261231151108"></script>
-<script src="../js/korea-map.js?b=20261231151108"></script>
-<script src="../js/kmap.js?b=20261231151108"></script>
-<script src="../js/reveal-lib.js?b=20261231151108"></script>
-<script src="../js/present.js?b=20261231151108"></script>
+<script src="../js/sound.js?b=20261231161132"></script>
+<script src="../js/branches.js?b=20261231161132"></script>
+<script src="../js/korea-map.js?b=20261231161132"></script>
+<script src="../js/kmap.js?b=20261231161132"></script>
+<script src="../js/reveal-lib.js?b=20261231161132"></script>
+<script src="../js/present.js?b=20261231161132"></script>
 <script>
 /* 지사 소개: 지도 2개 + 지사 카드 */
 (function(){

@@ -353,7 +353,7 @@ window.BRANCHES = [
   /* 신설 설치중: 위치는 대략 표시 */
   ,{ no: 14, id: 'bundang', name: '분당지사', status: '신설 설치중', addr: '경기도 성남시 분당구 구미동 185-4, 501호', ceo: '최*', tel: '', email: '', lat: 37.3385, lng: 127.1100 }
   ,{ no: 15, id: 'guri', name: '구리지사', status: '신설 설치중', addr: '경기 구리시 거원대로 44, 태영빌딩 3층 310호(인창동 670-1)', ceo: '김*정', tel: '', email: '', lat: 37.6050, lng: 127.1400 }
-  ,{ no: 16, id: 'hanbuk', name: '한북지사', status: '신설 설치중', area: '일산 인근', addr: '', ceo: '', tel: '', email: '', lat: 37.6800, lng: 126.7650 }
+  ,{ no: 16, id: 'hanbuk', name: '고양지사', status: '신설 설치중', area: '일산 인근', addr: '', ceo: '', tel: '', email: '', lat: 37.6800, lng: 126.7650 }
   /* 2026.12.29 추가 12곳 (지점채널 명단, 사용자 요청: 박스만 · 지도 표시 · 지점장 → 지사장). 주소 미확인이라 지도 위치는 시·구 기준 대략 표시 */
   ,{ no: 17, id: 'sudo',      name: '수도지사',       area: '서울 용산구',   addr: '', ceo: '박*화', tel: ''    , email: '', lat: 37.5520, lng: 126.9480 }
   ,{ no: 18, id: 'namdaemun', name: '남대문지사',     area: '서울 용산구',   addr: '', ceo: '이*례', tel: ''    , email: '', lat: 37.5550, lng: 126.9960 }

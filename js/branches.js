@@ -3,6 +3,7 @@
    - 명단 표에는 지사명 · 주소 · 지사장 · 전화번호만 보입니다.
    - 위치(lat, lng)를 넣으면 지도에 표시됩니다.
    - 빈 칸('')은 화면에 「확인 중」으로 나옵니다.
+   - 지사장 이름은 가운데 글자를 *로 적습니다. (예: 홍*동, 두 글자는 홍*) 실명을 넣지 않습니다.
    - 지사장 개인 정보는 넣지 않습니다. (2026.12.29 추가 12곳은 전화번호를 비워 둠, 사용자 요청)
    - no: 명단 순서 (엑셀 구분 번호)
    ========================================================= */
@@ -16,7 +17,7 @@ window.BRANCHES = [
     name: '헤리티지 금융지사',
     en: 'HERITAGE FINANCE',
     addr: '서울특별시 광진구 천호대로 676, 2층(구의동)',
-    ceo: '옥영훈',
+    ceo: '옥*훈',
     tel: '02-6956-5323',            // 지사 일반전화 (2026.11.30 명단)
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.55077, lng: 127.08997,
@@ -47,7 +48,7 @@ window.BRANCHES = [
     name: '부천지사',
     en: 'BUCHEON BRANCH',
     addr: '경기도 부천시 소사구 경인로 386, 1층 (소사본동, 엠제이타워)',
-    ceo: '정원',
+    ceo: '정*',
     tel: '032-207-8800',            // 지사 일반전화 (2026.11.30 명단)
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.48203, lng: 126.80371,
@@ -78,7 +79,7 @@ window.BRANCHES = [
     name: '일산지사',
     en: 'ILSAN BRANCH',
     addr: '경기도 고양시 일산동구 호수로 358-39, 605호·606호(백석동, 동문굿모닝타워1차)',
-    ceo: '김소윤',
+    ceo: '김*윤',
     tel: '031-994-5038',            // 지사 일반전화 (2026.11.30 명단)
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.64037, lng: 126.78676,
@@ -104,7 +105,7 @@ window.BRANCHES = [
     name: '더드림지사',
     en: 'THE DREAM BRANCH',
     addr: '서울특별시 동대문구 왕산로 15, 4층(신설동, 남서울빌딩)',
-    ceo: '박용하',
+    ceo: '박*하',
     tel: '02-6956-6250',
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.57653, lng: 127.0253,
@@ -129,7 +130,7 @@ window.BRANCHES = [
     name: '송파지사',
     en: 'SONGPA BRANCH',
     addr: '서울 송파구 중대로 109 대동빌딩 7층 701호',
-    ceo: '고현전',
+    ceo: '고*전',
     tel: '02-6956-7263',
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.50389, lng: 127.12996,
@@ -155,7 +156,7 @@ window.BRANCHES = [
     name: '춘천지사',
     en: 'CHUNCHEON BRANCH',
     addr: '강원특별자치도 춘천시 안마산로 107-1, 제4층 제404호·405호(퇴계동, 에스엠프라자)',
-    ceo: '이미순',
+    ceo: '이*순',
     tel: '033-818-8882',
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.84902, lng: 127.74763,
@@ -182,7 +183,7 @@ window.BRANCHES = [
     name: '의정부지사',
     en: 'UIJEONGBU BRANCH',
     addr: '경기도 의정부시 신흥로 220, 6층 (의정부동, 솔벗빌딩)',
-    ceo: '정영진',
+    ceo: '정*진',
     tel: '031-928-5645',            // 지사 일반전화 (2026.11.30 명단)
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.73548, lng: 127.04345,
@@ -209,7 +210,7 @@ window.BRANCHES = [
     name: '잠실지사',
     en: 'JAMSIL BRANCH',
     addr: '서울 송파구 오금로 111, 11층 (방이동, 세기빌딩)',
-    ceo: '김영국',
+    ceo: '김*국',
     tel: '02-6956-6762',            // 지사 일반전화 (2026.11.30 명단)
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.5126, lng: 127.10825,
@@ -241,7 +242,7 @@ window.BRANCHES = [
     name: '대전지사',
     en: 'DAEJEON BRANCH',
     addr: '대전광역시 서구 대덕대로 239, 11층',
-    ceo: '성지훈',
+    ceo: '성*훈',
     tel: '042-489-6912',
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 36.34163, lng: 127.37375,
@@ -272,7 +273,7 @@ window.BRANCHES = [
     name: '서산지사',
     en: 'SEOSAN BRANCH',
     addr: '충청남도 서산시 호수공원3로 52 행운빌딩 7층',
-    ceo: '김인태',
+    ceo: '김*태',
     tel: '041-429-9234',            // 지사 일반전화 (2026.11.30 명단)
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 36.77572, lng: 126.44724,
@@ -300,7 +301,7 @@ window.BRANCHES = [
     name: '더리치지사',
     en: 'THE RICH PARTNERS',
     addr: '서울 중구 퇴계로 324, 성우빌딩 7층',
-    ceo: '김효정',
+    ceo: '김*정',
     tel: '02-6956-7180',
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.56119, lng: 126.98823,
@@ -328,7 +329,7 @@ window.BRANCHES = [
     name: '에이스문래지사',
     en: 'ACE MULLAE BRANCH',
     addr: '서울시 영등포구 당산로41길 11, SKV1센터 W동 1312호',
-    ceo: '심규훈',
+    ceo: '심*훈',
     tel: '02-6956-6315',            // 지사 일반전화 (2026.11.30 명단)
     email: '',                       // 지사 이메일 (모르면 빈칸)
     lat: 37.53091, lng: 126.89787,
@@ -348,22 +349,26 @@ window.BRANCHES = [
     ],
     closing: { t: '이제, 당신의 차례입니다', d: '당신의 내일을, 에이스문래에서', img: 'img/acemullae/g07.jpg' }
   }
-  ,{ no: 13, id: 'epercul', name: '에퍼컬지사', addr: '서울시 영등포구 문래동3가 55-20 에이스하이테크시티 1동 315호', ceo: '김미화', tel: '02-6956-6315', email: '', lat: 37.51702, lng: 126.89591 }
+  ,{ no: 13, id: 'epercul', name: '에퍼컬지사', addr: '서울시 영등포구 문래동3가 55-20 에이스하이테크시티 1동 315호', ceo: '김*화', tel: '02-6956-6315', email: '', lat: 37.51702, lng: 126.89591 }
   /* 신설 설치중: 위치는 대략 표시 */
-  ,{ no: 14, id: 'bundang', name: '분당지사', status: '신설 설치중', addr: '경기도 성남시 분당구 구미동 185-4, 501호', ceo: '최진', tel: '', email: '', lat: 37.3385, lng: 127.1100 }
-  ,{ no: 15, id: 'guri', name: '구리지사', status: '신설 설치중', addr: '경기 구리시 거원대로 44, 태영빌딩 3층 310호(인창동 670-1)', ceo: '김미정', tel: '', email: '', lat: 37.6050, lng: 127.1400 }
+  ,{ no: 14, id: 'bundang', name: '분당지사', status: '신설 설치중', addr: '경기도 성남시 분당구 구미동 185-4, 501호', ceo: '최*', tel: '', email: '', lat: 37.3385, lng: 127.1100 }
+  ,{ no: 15, id: 'guri', name: '구리지사', status: '신설 설치중', addr: '경기 구리시 거원대로 44, 태영빌딩 3층 310호(인창동 670-1)', ceo: '김*정', tel: '', email: '', lat: 37.6050, lng: 127.1400 }
   ,{ no: 16, id: 'hanbuk', name: '한북지사', status: '신설 설치중', area: '일산 인근', addr: '', ceo: '', tel: '', email: '', lat: 37.6800, lng: 126.7650 }
   /* 2026.12.29 추가 12곳 (지점채널 명단, 사용자 요청: 박스만 · 지도 표시 · 지점장 → 지사장). 주소 미확인이라 지도 위치는 시·구 기준 대략 표시 */
-  ,{ no: 17, id: 'sudo',      name: '수도지사',       area: '서울 용산구',   addr: '', ceo: '박옥화', tel: ''    , email: '', lat: 37.5520, lng: 126.9480 }
-  ,{ no: 18, id: 'namdaemun', name: '남대문지사',     area: '서울 용산구',   addr: '', ceo: '이두례', tel: ''    , email: '', lat: 37.5550, lng: 126.9960 }
-  ,{ no: 19, id: 'bukbu',     name: '북부지사',       area: '서울 용산구',   addr: '', ceo: '송경심', tel: ''    , email: '', lat: 37.5300, lng: 126.9500 }
-  ,{ no: 20, id: 'gwanghwamun', name: '광화문지사',   area: '서울 용산구',   addr: '', ceo: '이명희', tel: ''    , email: '', lat: 37.5360, lng: 127.0060 }
-  ,{ no: 21, id: 'seoul',     name: '서울지사',       area: '서울 용산구',   addr: '', ceo: '정이매', tel: ''    , email: '', lat: 37.5210, lng: 126.9760 }
-  ,{ no: 22, id: 'gyeongin',  name: '경인지사',       area: '인천 부평구',   addr: '', ceo: '이운',   tel: ''    , email: '', lat: 37.4930, lng: 126.7050 }
-  ,{ no: 23, id: 'bupyeong',  name: '부평지사',       area: '인천 부평구',   addr: '', ceo: '최순월', tel: ''    , email: '', lat: 37.5080, lng: 126.7220 }
-  ,{ no: 24, id: 'happyplus', name: '행복플러스지사', area: '인천 부평구',   addr: '', ceo: '정승연', tel: ''    , email: '', lat: 37.5230, lng: 126.7380 }
-  ,{ no: 25, id: 'dongducheon', name: '동두천지사',   area: '경기 동두천시', addr: '', ceo: '송형석', tel: ''    , email: '', lat: 37.9036, lng: 127.0606 }
-  ,{ no: 26, id: 'uijeongbu2', name: '의정부지사',    area: '경기 의정부시', addr: '', ceo: '전도화', tel: ''    , email: '', lat: 37.7560, lng: 127.0750 }
-  ,{ no: 27, id: 'olive',     name: '올리브지사',     area: '경기 파주시',   addr: '', ceo: '박성표', tel: ''    , email: '', lat: 37.7600, lng: 126.7800 }
-  ,{ no: 28, id: 'pocheon',   name: '포천지사',       area: '경기 포천시',   addr: '', ceo: '오세전', tel: ''    , email: '', lat: 37.8949, lng: 127.2003 }
+  ,{ no: 17, id: 'sudo',      name: '수도지사',       area: '서울 용산구',   addr: '', ceo: '박*화', tel: ''    , email: '', lat: 37.5520, lng: 126.9480 }
+  ,{ no: 18, id: 'namdaemun', name: '남대문지사',     area: '서울 용산구',   addr: '', ceo: '이*례', tel: ''    , email: '', lat: 37.5550, lng: 126.9960 }
+  ,{ no: 19, id: 'bukbu',     name: '북부지사',       area: '서울 용산구',   addr: '', ceo: '송*심', tel: ''    , email: '', lat: 37.5300, lng: 126.9500 }
+  ,{ no: 20, id: 'gwanghwamun', name: '광화문지사',   area: '서울 용산구',   addr: '', ceo: '이*희', tel: ''    , email: '', lat: 37.5360, lng: 127.0060 }
+  ,{ no: 21, id: 'seoul',     name: '서울지사',       area: '서울 용산구',   addr: '', ceo: '정*매', tel: ''    , email: '', lat: 37.5210, lng: 126.9760 }
+  ,{ no: 22, id: 'gyeongin',  name: '경인지사',       area: '인천 부평구',   addr: '', ceo: '이*',   tel: ''    , email: '', lat: 37.4930, lng: 126.7050 }
+  ,{ no: 23, id: 'bupyeong',  name: '부평지사',       area: '인천 부평구',   addr: '', ceo: '최*월', tel: ''    , email: '', lat: 37.5080, lng: 126.7220 }
+  ,{ no: 24, id: 'happyplus', name: '행복플러스지사', area: '인천 부평구',   addr: '', ceo: '정*연', tel: ''    , email: '', lat: 37.5230, lng: 126.7380 }
+  ,{ no: 25, id: 'dongducheon', name: '동두천지사',   area: '경기 동두천시', addr: '', ceo: '송*석', tel: ''    , email: '', lat: 37.9036, lng: 127.0606 }
+  ,{ no: 26, id: 'uijeongbu2', name: '의정부지사',    area: '경기 의정부시', addr: '', ceo: '전*화', tel: ''    , email: '', lat: 37.7560, lng: 127.0750 }
+  ,{ no: 27, id: 'olive',     name: '올리브지사',     area: '경기 파주시',   addr: '', ceo: '박*표', tel: ''    , email: '', lat: 37.7600, lng: 126.7800 }
+  ,{ no: 28, id: 'pocheon',   name: '포천지사',       area: '경기 포천시',   addr: '', ceo: '오*전', tel: ''    , email: '', lat: 37.8949, lng: 127.2003 }
+  /* 2026.12.31 추가 스마트사업단 3곳: 주소·전화번호 같음. 지도 위치는 동교동 기준 대략 표시 */
+  ,{ no: 29, id: 'smart-jungdong', name: '스마트 중동지사', addr: '서울시 마포구 동교동 203-7 유남빌딩 201호', ceo: '김*훈', tel: '02-6956-6272', email: '', lat: 37.5575, lng: 126.9200 }
+  ,{ no: 30, id: 'smart-global', name: '스마트 글로벌 지사', addr: '서울시 마포구 동교동 203-7 유남빌딩 201호', ceo: '임*석', tel: '02-6956-6272', email: '', lat: 37.5575, lng: 126.9200 }
+  ,{ no: 31, id: 'smart-seungri', name: '스마트 승리 지사', addr: '서울시 마포구 동교동 203-7 유남빌딩 201호', ceo: '정*', tel: '02-6956-6272', email: '', lat: 37.5575, lng: 126.9200 }
 ];
